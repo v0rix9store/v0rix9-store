@@ -4,9 +4,9 @@ import { createClient } from '@supabase/supabase-js';
 import { Search, ShoppingBag, ArrowUpRight, Shield, Menu, X, Star, Eye, Package, LogOut, Plus, Trash2, Check, Clock3, TrendingUp, LayoutDashboard, MessageCircle, Instagram } from 'lucide-react';
 import './style.css';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'https://rqegcjpieadpopuqvrcu.supabase.co';
+const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_Ft48bqc015Hv59DgV7ssEA_QMQahu5a';
+const supabase = createClient(supabaseUrl, supabaseKey);
 const money = n => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(n||0));
 const slugify = s => s.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 
