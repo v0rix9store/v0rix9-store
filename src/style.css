@@ -159,3 +159,19 @@ footer{color:#64748b;border-color:#e5e7eb}
 .admin-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:900px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.order-controls .danger-icon{padding:8px}}
+
+/* Category image upload and storefront thumbnails */
+.category-row .cat{display:inline-flex;align-items:center;gap:10px;min-height:48px}
+.cat-thumb{width:28px;height:28px;object-fit:cover;border-radius:8px;border:1px solid rgba(37,99,235,.2);flex-shrink:0}
+.cat-name{color:inherit}
+.category-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.category-form label{display:grid;gap:8px;color:#475569;font-size:12px}
+.category-form input{width:100%;padding:12px;border:1px solid #dbe1ea;border-radius:10px;background:rgba(255,255,255,.8);color:#111827}
+.category-form input[type=file]{font-size:12px}
+.category-image-preview{display:block;width:120px;height:86px;object-fit:cover;border-radius:12px;border:1px solid #dbe1ea;margin-top:8px}
+.category-form .product-form-actions{grid-column:1/-1}
+.category-admin-item{gap:12px}
+.category-admin-meta{display:flex;align-items:center;gap:12px;min-width:0;color:#334155}
+.category-admin-meta img,.category-admin-placeholder{width:54px;height:46px;object-fit:cover;border-radius:9px;border:1px solid #dbe1ea;flex-shrink:0}
+.category-admin-placeholder{display:grid;place-items:center;background:#eff6ff;color:#2563eb;font:700 14px 'Space Grotesk'}
+@media(max-width:650px){.category-form{grid-template-columns:1fr}.category-form .product-form-actions{grid-column:auto}.cat-thumb{width:24px;height:24px}.category-admin-meta img,.category-admin-placeholder{width:46px;height:40px}}
