@@ -211,7 +211,7 @@ button:focus-visible,.btn:focus-visible,a.btn:focus-visible{outline:3px solid rg
 
 /* Free / premium discovery panels inspired by the V0RIX9 resource hub */
 .discovery-section{padding-top:64px;padding-bottom:56px}
-.discovery-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.discovery-grid{display:grid;grid-template-columns:minmax(0,760px);gap:18px;justify-content:center}
 .discovery-card{position:relative;min-height:230px;padding:26px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;border:1px solid rgba(147,197,253,.3);border-radius:20px;background:linear-gradient(135deg,rgba(239,246,255,.92),rgba(255,255,255,.72));color:#111827;box-shadow:0 14px 38px rgba(15,23,42,.06),inset 0 1px 0 rgba(255,255,255,.95)}
 .discovery-card:before{content:"";position:absolute;width:220px;height:220px;right:-65px;top:-95px;border-radius:50%;background:radial-gradient(circle,rgba(96,165,250,.2),transparent 68%);pointer-events:none}
 .discovery-card.premium-card:before{background:radial-gradient(circle,rgba(139,92,246,.2),transparent 68%)}
