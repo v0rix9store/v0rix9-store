@@ -141,3 +141,21 @@ footer{color:#64748b;border-color:#e5e7eb}
 .footer-note{color:#64748b}
 .admin-image-preview,.product-admin-meta img{border-color:#e5e7eb}
 @media(max-width:650px){.mobile-nav{box-shadow:0 12px 24px rgba(15,23,42,.08)}}
+
+/* iOS-inspired glass surfaces, layered over the white / black / electric-blue theme */
+.top{background:rgba(255,255,255,.72);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid rgba(148,163,184,.28)}
+.glass-card,.product-card,.public-review,.step-card,.admin-stats>div,.admin-panel,.modal,.contact-option,.category-row .cat,.float-tag{backdrop-filter:blur(18px) saturate(155%);-webkit-backdrop-filter:blur(18px) saturate(155%)}
+.product-card{background:rgba(255,255,255,.76);border:1px solid rgba(148,163,184,.25);box-shadow:0 10px 35px rgba(15,23,42,.055),inset 0 1px rgba(255,255,255,.9);border-radius:18px;overflow:hidden}
+.product-card:hover{transform:translateY(-3px);transition:transform .22s ease,box-shadow .22s ease}
+.public-review,.step-card{background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(239,246,255,.66));border:1px solid rgba(147,197,253,.28);box-shadow:0 12px 32px rgba(15,23,42,.045),inset 0 1px rgba(255,255,255,.95);border-radius:18px}
+.admin-stats>div,.admin-panel{background:rgba(255,255,255,.76);border:1px solid rgba(148,163,184,.28);box-shadow:0 12px 34px rgba(15,23,42,.045),inset 0 1px rgba(255,255,255,.95);border-radius:16px}
+.modal{background:rgba(255,255,255,.88);backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);border:1px solid rgba(147,197,253,.38);border-radius:22px;box-shadow:0 35px 100px rgba(15,23,42,.2),inset 0 1px rgba(255,255,255,.95)}
+.overlay{background:rgba(15,23,42,.32);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn,.icon-btn,.menu-btn,.close,.close-admin,.danger-icon,.edit-icon{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:active,.icon-btn:active,.menu-btn:active{transform:scale(.97)}
+.order-card{background:rgba(248,250,252,.7);border:1px solid rgba(148,163,184,.22);border-radius:13px;padding:16px;margin-top:12px}
+.order-controls .danger-icon{display:inline-flex;align-items:center;gap:6px;font-size:10px;cursor:pointer}
+.status.archived{background:#e2e8f0;color:#475569}
+.admin-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:900px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.order-controls .danger-icon{padding:8px}}
