@@ -259,3 +259,16 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .glass-symbol{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;font-size:0;letter-spacing:0}
 .glass-symbol img{display:block;width:100%;max-width:390px;height:auto;object-fit:contain}
 @media(max-width:650px){.glass-card{width:min(420px,88vw);height:250px;padding:18px 20px}.glass-symbol img{max-width:350px}}
+
+
+/* Footer social links and review delete action */
+.site-footer{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;padding:34px 6.5%}
+.social-follow{display:flex;align-items:center;gap:10px}
+.social-follow>span{font:10px 'DM Mono';letter-spacing:.12em;color:#64748b;margin-right:5px}
+.social-follow a{width:39px;height:39px;display:grid;place-items:center;border:1px solid rgba(37,99,235,.2);border-radius:12px;background:rgba(255,255,255,.72);color:#2563eb;box-shadow:0 5px 16px rgba(15,23,42,.05);transition:transform .2s ease,background .2s ease}
+.social-follow a:hover{transform:translateY(-3px);background:#eff6ff;border-color:#2563eb}
+.social-follow svg{width:18px;height:18px}
+.copyright{font-size:10px;color:#64748b}
+.review-actions .delete-review{border-color:#fecaca;background:#fff7f7;color:#dc2626}
+.review-actions .delete-review:hover{background:#fee2e2}
+@media(max-width:650px){.site-footer{align-items:flex-start;flex-direction:column;gap:18px}.social-follow{flex-wrap:wrap}.copyright{order:4}.site-footer .footer-note{text-align:left}}
