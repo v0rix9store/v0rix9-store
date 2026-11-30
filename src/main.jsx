@@ -23,7 +23,7 @@ function App(){
  const [categoryForm,setCategoryForm]=useState({name:'',image_url:''}),[categoryImageFile,setCategoryImageFile]=useState(null),[editingCategoryId,setEditingCategoryId]=useState(null);
  const isAdmin=!!session?.user?.app_metadata?.role && session.user.app_metadata.role==='admin';
  const notify=m=>{setToast(m);setTimeout(()=>setToast(''),3200)};
- async function load(){ if(!supabase){setLoading(false);return;} setLoading(true); const [p,c,r]=await Promise.all([supabase.from('products').select('*').eq('status','published').order('created_at',{ascending:false}),supabase.from('categories').select('*').eq('is_active',true).order('sort_order'),supabase.from('reviews').select('*').eq('status','approved').order('created_at',{ascending:false})]); setProducts(p.data||[]);setCategories(c.data||[]);setReviews(r.data||[]);setLoading(false); }
+ async function load(){ if(!supabase){setLoading(false);return;} setLoading(true); try{const [p,c,r]=await Promise.all([supabase.from('products').select('*').eq('status','published').order('created_at',{ascending:false}),supabase.from('categories').select('*').eq('is_active',true).order('sort_order'),supabase.from('reviews').select('*').eq('status','approved').order('created_at',{ascending:false})]);if(p.error)throw p.error;if(c.error)throw c.error;setProducts(p.data||[]);setCategories(c.data||[]);setReviews(r.data||[]);}catch(error){console.error('Store data load failed:',error);notify('Store data could not load. Please refresh and try again.');}finally{setLoading(false);} }
  useEffect(()=>{load(); if(!supabase)return; supabase.auth.getSession().then(({data})=>setSession(data.session)); const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>subscription.unsubscribe();},[]);
  useEffect(()=>{const privateRoute=window.location.pathname==='/control-panel';if(privateRoute){setModal('adminLogin');const robots=document.querySelector('meta[name="robots"]');if(robots)robots.setAttribute('content','noindex,nofollow');}},[]);
  useEffect(()=>{const privateRoute=window.location.pathname==='/control-panel';document.title=privateRoute||modal==='admin'?'Private Admin · V0RIX9 STORE':'V0RIX9 STORE — Digital, Elevated';},[modal]);
@@ -50,16 +50,16 @@ function App(){
  async function deleteCategory(id){if(!confirm('Delete category? Products will remain uncategorized.'))return;const {error}=await supabase.from('categories').delete().eq('id',id);if(error){notify(error.message);return;}await loadAdmin();}
  const viewCounts=views.reduce((a,v)=>(a[v.product_id]=(a[v.product_id]||0)+1,a),{});const orderCounts=orders.reduce((a,o)=>(a[o.product_id]=(a[o.product_id]||0)+o.quantity,a),{});
  function toggleWishlist(id){setWishlist(current=>current.includes(id)?current.filter(x=>x!==id):[id,...current]);notify(wishlist.includes(id)?'Removed from wishlist.':'Added to your wishlist.');}
- const productPath=p=>'/product/'+encodeURIComponent(slugify(p.slug||p.name));
- const categoryPath=c=>'/category/'+encodeURIComponent(slugify(c.slug||c.name));
+ const productPath=p=>'/product/'+encodeURIComponent(slugify(p.slug||p.name)+'-'+p.id);
+ const categoryPath=c=>'/category/'+encodeURIComponent(slugify(c.slug||c.name)+'-'+c.id);
  function openProduct(p){setSelected(p);setRecentlyViewed(current=>[p.id,...current.filter(x=>x!==p.id)].slice(0,12));trackView(p);window.location.href=productPath(p);}
  async function shareProduct(p){const url=window.location.origin+productPath(p);const data={title:p.name,text:`${p.name} · ${money(p.price)} at V0RIX9 STORE`,url};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(`${data.text}\n${url}`);notify('Product link copied.');}}catch(error){if(error?.name!=='AbortError')notify('Could not share right now.');}}
  const image=p=>p.image_url||'';
  const routeParts=window.location.pathname.split('/').filter(Boolean);
  const pageType=routeParts[0]||'';
- const routeSlug=decodeURIComponent(routeParts[1]||'');
- const routeCategory=routeSlug==='all'?{id:'all',name:'All products',description:'Browse every available digital product in the store.'}:categories.find(c=>slugify(c.slug||c.name)===routeSlug);
- const routeProduct=products.find(p=>slugify(p.slug||p.name)===routeSlug);
+ const routeSlug=decodeURIComponent(routeParts[1]||'').toLowerCase();
+ const routeCategory=routeSlug==='all'?{id:'all',name:'All products',description:'Browse every available digital product in the store.'}:categories.find(c=>routeSlug===slugify(c.slug||c.name)||routeSlug.endsWith('-'+c.id));
+ const routeProduct=products.find(p=>routeSlug===slugify(p.slug||p.name)||routeSlug.endsWith('-'+p.id));
  const categoryProducts=routeCategory?(routeCategory.id==='all'?products:products.filter(p=>p.category_id===routeCategory.id)):[];
  useEffect(()=>{if(pageType==='product'&&routeProduct&&!loading){setRecentlyViewed(current=>[routeProduct.id,...current.filter(x=>x!==routeProduct.id)].slice(0,12));trackView(routeProduct);}},[pageType,routeProduct?.id,loading]);
  useEffect(()=>{if(pageType==='product'&&routeProduct)document.title=routeProduct.name+' · V0RIX9 STORE';else if(pageType==='category'&&routeCategory)document.title=routeCategory.name+' · V0RIX9 STORE';},[pageType,routeProduct?.id,routeCategory?.id]);
