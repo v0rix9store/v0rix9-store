@@ -505,3 +505,62 @@ button:focus-visible,.btn:focus-visible,a.btn:focus-visible{outline:3px solid rg
   .route-product-grid .product-info { padding: 9px; }
   .route-product-grid .product-foot { align-items: flex-start; flex-direction: column; }
 }
+
+
+/* V0RIX9 STORE — cinematic motion system */
+@keyframes v9-page-in{from{opacity:0;transform:translate3d(0,18px,0);filter:blur(5px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@keyframes v9-rise{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes v9-glow{0%,100%{opacity:.55;filter:blur(1px)}50%{opacity:1;filter:blur(5px)}}
+@keyframes v9-float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(-2deg)}}
+@keyframes v9-orbit{to{transform:rotate(360deg)}}
+@keyframes v9-shine{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes v9-pulse{0%,100%{box-shadow:0 0 0 0 rgba(167,139,250,0)}50%{box-shadow:0 0 0 7px rgba(167,139,250,.08)}}
+@keyframes v9-ticker{from{transform:translateX(0)}to{transform:translateX(-12px)}}
+#root{isolation:isolate}
+main,.route-page,.admin-main{animation:v9-page-in .72s cubic-bezier(.2,.75,.25,1) both}
+.hero-copy>*{animation:v9-rise .75s cubic-bezier(.2,.75,.25,1) both}
+.hero-copy>.eyebrow{animation-delay:.06s}.hero-copy>h1{animation-delay:.13s}.hero-copy>p{animation-delay:.2s}.hero-copy>.hero-cta{animation-delay:.27s}.hero-stats{animation:v9-rise .8s .34s both}
+.hero-art{animation:v9-rise .9s .18s both}
+.glass-card{animation:v9-float 7s ease-in-out infinite;will-change:transform}
+.orb-one{animation:v9-glow 6s ease-in-out infinite}
+.orb-two{animation:v9-orbit 32s linear infinite}
+.float-tag{animation:v9-pulse 4s ease-in-out infinite}
+.pulse{animation:v9-glow 2s ease-in-out infinite}
+.section-head,.route-heading,.product-detail-copy{animation:v9-rise .7s both}
+.category-row .cat,.category-page-card,.product-card,.public-review,.step-card,.discovery-card,.admin-stats>div,.admin-panel,.related-links>a{transition:transform .38s cubic-bezier(.2,.75,.25,1),border-color .3s ease,box-shadow .38s ease,background .3s ease}
+.product-card,.category-page-card,.public-review,.step-card,.discovery-card,.admin-stats>div,.related-links>a{animation:v9-rise .65s both}
+.product-grid>.product-card:nth-child(2),.category-page-grid>*:nth-child(2),.review-grid>*:nth-child(2),.steps-grid>*:nth-child(2){animation-delay:.07s}
+.product-grid>.product-card:nth-child(3),.category-page-grid>*:nth-child(3),.review-grid>*:nth-child(3),.steps-grid>*:nth-child(3){animation-delay:.14s}
+.product-grid>.product-card:nth-child(4),.category-page-grid>*:nth-child(4),.review-grid>*:nth-child(4),.steps-grid>*:nth-child(4){animation-delay:.21s}
+.product-grid>.product-card:nth-child(5),.category-page-grid>*:nth-child(5),.review-grid>*:nth-child(5),.steps-grid>*:nth-child(5){animation-delay:.28s}
+.product-grid>.product-card:nth-child(6),.category-page-grid>*:nth-child(6),.review-grid>*:nth-child(6),.steps-grid>*:nth-child(6){animation-delay:.35s}
+.product-card:hover,.category-page-card:hover,.public-review:hover,.step-card:hover,.discovery-card:hover,.related-links>a:hover{transform:translateY(-7px) scale(1.012);box-shadow:0 22px 55px rgba(0,0,0,.32),0 0 24px rgba(139,92,246,.09)}
+.product-image img,.category-page-card>img{transition:transform .7s cubic-bezier(.2,.75,.25,1),filter .5s ease}
+.product-card:hover .product-image img,.category-page-card:hover>img{transform:scale(1.075);filter:saturate(1.12)}
+button,.btn,a,.cat,.icon-btn,.menu-btn,.store-tab,.social-follow a,.close,.product-foot button{transition:transform .25s cubic-bezier(.2,.75,.25,1),color .25s ease,background .25s ease,border-color .25s ease,box-shadow .3s ease}
+button:active,.btn:active,.cat:active,.store-tab:active,.icon-btn:active,.menu-btn:active{transform:scale(.96)}
+.btn.primary{background-size:180% 100%;background-image:linear-gradient(105deg,#c4b5fd 0%,#67d8ff 48%,#c4b5fd 100%);animation:v9-shine 8s linear infinite}
+.btn.primary:hover{transform:translateY(-3px) scale(1.025);box-shadow:0 14px 38px rgba(139,92,246,.32)}
+.search:focus-within,.form-modal input:focus,.form-modal textarea:focus,.form-modal select:focus,.admin-form input:focus,.admin-form textarea:focus,.admin-form select:focus{border-color:#a78bfa;box-shadow:0 0 0 4px rgba(167,139,250,.1);transition:box-shadow .25s ease,border-color .25s ease}
+.banner{background-size:140% 140%;animation:v9-rise .8s .12s both;transition:background-position .6s ease,box-shadow .4s ease}
+.banner:hover{background-position:100% 50%;box-shadow:0 26px 75px rgba(76,80,180,.2)}
+.ticker i{display:inline-block;animation:v9-glow 3s ease-in-out infinite}
+.top{transition:background .3s ease,border-color .3s ease,backdrop-filter .3s ease}
+.top nav a,.footer-links a{position:relative;transition:color .25s ease}
+.top nav a:after,.footer-links a:after{content:'';position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:linear-gradient(90deg,#a78bfa,#67d8ff);transition:right .3s ease}
+.top nav a:hover:after,.footer-links a:hover:after{right:0}
+.overlay{animation:v9-page-in .25s ease both}
+.modal{animation:v9-rise .38s cubic-bezier(.2,.75,.25,1) both}
+.close:hover{transform:rotate(90deg)}
+.toast{animation:v9-rise .3s ease both}
+.admin-menu button:hover,.admin-menu button.selected{transform:translateX(3px)}
+.admin-item,.order-card,.review-admin,.rank-row{transition:background .25s ease,padding .25s ease}
+.admin-item:hover,.order-card:hover,.review-admin:hover,.rank-row:hover{background:rgba(167,139,250,.045)}
+.product-detail-image{overflow:hidden}
+.product-detail-image img{transition:transform .8s cubic-bezier(.2,.75,.25,1)}
+.product-detail-image:hover img{transform:scale(1.035)}
+.product-assurance span svg,.trust-points svg{transition:transform .3s ease,filter .3s ease}
+.product-assurance span:hover svg,.trust-points span:hover svg{transform:scale(1.2) rotate(-8deg);filter:drop-shadow(0 0 7px rgba(167,139,250,.7))}
+::selection{background:rgba(167,139,250,.35);color:#fff}
+@media(max-width:650px){.glass-card{animation:v9-float 8s ease-in-out infinite}.product-card:hover,.category-page-card:hover,.public-review:hover,.step-card:hover,.discovery-card:hover{transform:translateY(-3px)}.banner{animation:v9-rise .7s both}}
+@media(prefers-reduced-motion:reduce){.glass-card,.orb-one,.orb-two,.float-tag,.pulse,.btn.primary,.ticker i{animation:none!important}*{scroll-behavior:auto!important;transition-duration:.01ms!important}}
