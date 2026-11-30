@@ -712,3 +712,44 @@ button:active,.btn:active,.cat:active,.store-tab:active,.icon-btn:active,.menu-b
     transition: none !important;
   }
 }
+
+
+/* Seamless horizontal category marquee */
+@keyframes v9-ticker-scroll {
+  from { transform: translate3d(0,0,0); }
+  to { transform: translate3d(-50%,0,0); }
+}
+.ticker { overflow: hidden; }
+.ticker .ticker-track {
+  display: flex;
+  width: max-content;
+  min-width: 200%;
+  align-items: center;
+  animation: v9-ticker-scroll 28s linear infinite !important;
+  will-change: transform;
+}
+.ticker .ticker-group {
+  display: flex;
+  flex: 0 0 50%;
+  align-items: center;
+  justify-content: space-around;
+  white-space: nowrap;
+  word-spacing: 12px;
+  padding-right: 24px;
+}
+.ticker:hover .ticker-track { animation-play-state: paused !important; }
+.ticker .ticker-group i {
+  display: inline-block;
+  font-style: normal;
+  color: #9d7aff;
+  margin: 0 13px;
+  animation: none !important;
+}
+@media (max-width: 650px) {
+  .ticker { padding-top: 15px; padding-bottom: 15px; }
+  .ticker .ticker-track { animation-duration: 22s !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker .ticker-track { animation: none !important; transform: none !important; }
+  .ticker .ticker-group[aria-hidden="true"] { display: none; }
+}
