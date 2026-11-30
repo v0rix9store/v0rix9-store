@@ -930,3 +930,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
     transition-duration: .01ms !important; animation-duration: .01ms !important;
   }
 }
+
+
+/* Interactive projected 3D hero environment */
+.hero-art { isolation:isolate; perspective:1200px; transform-style:preserve-3d; }
+.scene-3d-canvas { position:absolute; inset:0; z-index:0; width:100%; height:100%; pointer-events:auto; opacity:.96; }
+.hero-art > .orb, .hero-art > .glass-card, .hero-art > .float-tag { position:relative; z-index:1; }
+.hero-art > .orb { position:absolute; }
+.glass-card { transform-style:preserve-3d; backdrop-filter:blur(24px) saturate(145%); box-shadow:0 30px 90px rgba(0,0,0,.38),0 0 55px rgba(126,91,255,.13),inset 0 1px 0 rgba(255,255,255,.14); }
+.glass-card .glass-symbol { transform:translateZ(34px); }
+.glass-card .glass-top, .glass-card .glass-bottom { transform:translateZ(18px); }
+@media(max-width:650px){.scene-3d-canvas{opacity:.62}.glass-card{backdrop-filter:blur(14px)}}
+@media(prefers-reduced-motion:reduce){.scene-3d-canvas{opacity:.35}}
