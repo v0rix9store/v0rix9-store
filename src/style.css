@@ -339,3 +339,14 @@ button:focus-visible,.btn:focus-visible,a.btn:focus-visible{outline:3px solid rg
 .wishlist-header{position:relative}
 .wishlist-header span{position:absolute;right:-5px;top:-6px;min-width:16px;height:16px;padding:0 4px;border-radius:10px;background:#a78bfa;color:#100c1b;font:9px 'DM Mono';display:grid;place-items:center}
 @media(max-width:650px){.store-tools{align-items:stretch}.store-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.store-tab{justify-content:center;padding:10px 7px}.sort-control{justify-content:space-between}.sort-control select{flex:1;max-width:70%}}
+
+
+/* Customer phone OTP account */
+.account-btn{display:grid!important}
+.account-modal .account-summary{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;margin:18px 0;border:1px solid rgba(167,139,250,.22);border-radius:14px;background:rgba(167,139,250,.07);color:#c9c4da}
+.account-modal .account-summary b{color:#a78bfa;font-size:.9rem}
+.account-modal form{display:grid;gap:14px}
+.account-modal form label{display:grid;gap:8px}
+.account-modal .otp-provider-note{display:block;margin-top:16px;line-height:1.6;color:#aaa5bd}
+.account-modal .btn.full{width:100%;justify-content:center}
+@media(max-width:650px){.account-btn{display:grid!important}}
