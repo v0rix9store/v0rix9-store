@@ -753,3 +753,39 @@ button:active,.btn:active,.cat:active,.store-tab:active,.icon-btn:active,.menu-b
   .ticker .ticker-track { animation: none !important; transform: none !important; }
   .ticker .ticker-group[aria-hidden="true"] { display: none; }
 }
+
+
+/* THE COLLECTION — seamless side-scrolling headline */
+@keyframes v9-collection-marquee {
+  from { transform: translate3d(0,0,0); }
+  to { transform: translate3d(-50%,0,0); }
+}
+.collection-marquee {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 2px 0 8px;
+}
+.collection-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: baseline;
+  animation: v9-collection-marquee 24s linear infinite;
+  will-change: transform;
+}
+.collection-marquee-track > span {
+  flex: 0 0 auto;
+  padding-right: 2.2em;
+}
+.collection-marquee:hover .collection-marquee-track {
+  animation-play-state: paused;
+}
+@media (max-width: 650px) {
+  .collection-marquee-track { animation-duration: 19s; }
+  .collection-marquee-track > span { padding-right: 1.5em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .collection-marquee-track { animation: none !important; transform: none !important; }
+  .collection-marquee-track > span[aria-hidden="true"] { display: none; }
+}
