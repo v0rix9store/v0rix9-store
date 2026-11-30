@@ -564,3 +564,87 @@ button:active,.btn:active,.cat:active,.store-tab:active,.icon-btn:active,.menu-b
 ::selection{background:rgba(167,139,250,.35);color:#fff}
 @media(max-width:650px){.glass-card{animation:v9-float 8s ease-in-out infinite}.product-card:hover,.category-page-card:hover,.public-review:hover,.step-card:hover,.discovery-card:hover{transform:translateY(-3px)}.banner{animation:v9-rise .7s both}}
 @media(prefers-reduced-motion:reduce){.glass-card,.orb-one,.orb-two,.float-tag,.pulse,.btn.primary,.ticker i{animation:none!important}*{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* V0RIX9 — touch-first mobile motion polish */
+@media (max-width: 650px) {
+  html { scroll-behavior: smooth; }
+  body { -webkit-tap-highlight-color: transparent; }
+  button, a, .btn, .cat, .store-tab, .icon-btn { touch-action: manipulation; }
+
+  /* Lightweight entrance motion: transform + opacity only for smooth phones */
+  .hero-copy > *, .hero-art, .section-head, .discovery-card,
+  .category-row > *, .category-page-grid > *, .product-grid > *,
+  .route-product-grid > *, .step-card, .public-review,
+  .trust-points > *, .footer-links > *, .admin-stats > *,
+  .admin-panel, .banner, .ticker {
+    animation-name: v9-rise;
+    animation-duration: .55s;
+    animation-timing-function: cubic-bezier(.2,.75,.25,1);
+    animation-fill-mode: both;
+  }
+  .category-row > *:nth-child(2), .category-page-grid > *:nth-child(2),
+  .product-grid > *:nth-child(2), .route-product-grid > *:nth-child(2),
+  .step-card:nth-child(2), .public-review:nth-child(2) { animation-delay: .06s; }
+  .category-row > *:nth-child(3), .category-page-grid > *:nth-child(3),
+  .product-grid > *:nth-child(3), .route-product-grid > *:nth-child(3),
+  .step-card:nth-child(3), .public-review:nth-child(3) { animation-delay: .12s; }
+  .category-page-grid > *:nth-child(4), .product-grid > *:nth-child(4),
+  .route-product-grid > *:nth-child(4) { animation-delay: .18s; }
+
+  /* Clear tap response instead of desktop hover behavior */
+  .product-card, .category-page-card, .discovery-card, .step-card,
+  .public-review, .related-links > a, .btn, .cat, .store-tab,
+  .icon-btn, .menu-btn, .top-actions button {
+    -webkit-user-select: none;
+    user-select: none;
+    transition: transform .18s ease, border-color .2s ease,
+      background-color .2s ease, box-shadow .2s ease;
+  }
+  .product-card:active, .category-page-card:active, .discovery-card:active,
+  .step-card:active, .public-review:active, .related-links > a:active {
+    transform: scale(.985);
+    border-color: rgba(167,139,250,.65);
+    box-shadow: 0 8px 24px rgba(94,70,170,.16);
+  }
+  .btn:active, .cat:active, .store-tab:active, .icon-btn:active,
+  .menu-btn:active, .top-actions button:active {
+    transform: scale(.95);
+  }
+  .product-image img, .category-page-card > img,
+  .product-detail-image img {
+    transition: transform .35s ease, opacity .35s ease;
+  }
+  .product-card:active .product-image img,
+  .category-page-card:active > img { transform: scale(1.035); }
+
+  .ticker i { animation: v9-glow 3.5s ease-in-out infinite; }
+  .mobile-nav { animation: v9-page-in .22s ease both; }
+  .modal { animation-duration: .28s; }
+  input, textarea, select { font-size: 16px; }
+}
+
+/* Do not animate continuously on touch devices: preserve battery and scroll smoothness */
+@media (hover: none) and (pointer: coarse) {
+  .glass-card { animation: v9-float 10s ease-in-out infinite; }
+  .orb-two { animation-duration: 55s; }
+  .float-tag { animation: v9-pulse 6s ease-in-out infinite; }
+  .btn.primary { animation-duration: 12s; }
+  .product-card:hover, .category-page-card:hover, .public-review:hover,
+  .step-card:hover, .discovery-card:hover, .related-links > a:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .product-card:active, .category-page-card:active, .discovery-card:active,
+  .step-card:active, .public-review:active { transform: scale(.985); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy > *, .hero-art, .section-head, .discovery-card,
+  .category-row > *, .category-page-grid > *, .product-grid > *,
+  .route-product-grid > *, .step-card, .public-review,
+  .trust-points > *, .footer-links > *, .admin-stats > *,
+  .admin-panel, .banner, .ticker, .mobile-nav {
+    animation: none !important;
+  }
+}
