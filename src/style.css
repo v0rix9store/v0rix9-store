@@ -942,3 +942,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .glass-card .glass-top, .glass-card .glass-bottom { transform:translateZ(18px); }
 @media(max-width:650px){.scene-3d-canvas{opacity:.62}.glass-card{backdrop-filter:blur(14px)}}
 @media(prefers-reduced-motion:reduce){.scene-3d-canvas{opacity:.35}}
+
+
+/* Expanded customer order information */
+.order-details-toggle{display:inline-flex;align-items:center;gap:12px;margin-top:10px;padding:9px 12px;border:1px solid #cbd5e1;border-radius:7px;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:800;transition:.2s}
+.order-details-toggle:hover{background:#dbeafe;border-color:#60a5fa;transform:translateY(-1px)}
+.order-details-toggle span{font-size:15px;line-height:10px}
+.order-full-details{margin-top:12px;padding:16px;border:1px solid #dbe3ef;border-radius:9px;background:linear-gradient(145deg,#f8fafc,#eef4ff);color:#111827}
+.order-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.order-detail-grid>div{min-width:0;display:grid;gap:5px}
+.order-detail-grid small,.order-detail-message>small{font-size:9px;color:#64748b;text-transform:uppercase;letter-spacing:.08em}
+.order-detail-grid b{font-size:11px;color:#111827;overflow-wrap:anywhere}
+.order-detail-grid .order-id-value{font:9px 'DM Mono';color:#475569}
+.order-detail-message{margin-top:15px;padding-top:12px;border-top:1px solid #dbe3ef}
+.order-detail-message p{margin:7px 0 0;color:#334155;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:650px){.order-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.order-full-details{padding:12px}.order-details-toggle{width:100%;justify-content:space-between}}
