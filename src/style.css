@@ -272,3 +272,55 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .review-actions .delete-review{border-color:#fecaca;background:#fff7f7;color:#dc2626}
 .review-actions .delete-review:hover{background:#fee2e2}
 @media(max-width:650px){.site-footer{align-items:flex-start;flex-direction:column;gap:18px}.social-follow{flex-wrap:wrap}.copyright{order:4}.site-footer .footer-note{text-align:left}}
+
+
+/* V0RIX9 STORE — unified premium dark glass refresh */
+:root{color-scheme:dark;--bg:#070812;--panel:#101322;--line:rgba(174,157,255,.18);--muted:#a3a1b7;--violet:#a78bfa;--blue:#67d8ff}
+body{background-color:#070812;background-image:radial-gradient(ellipse at 12% 4%,rgba(124,58,237,.18),transparent 34rem),radial-gradient(ellipse at 90% 18%,rgba(14,165,233,.12),transparent 32rem),linear-gradient(180deg,#080914 0%,#0b0d19 55%,#080912 100%);color:#f5f3ff}
+.top{background:rgba(8,9,20,.78);border-bottom:1px solid rgba(167,139,250,.2);color:#f5f3ff}
+.top nav,.section-note,.muted{color:#aaa8bd}
+.search,.icon-btn,.menu-btn{border-color:rgba(167,139,250,.24);background:rgba(20,22,39,.72);color:#d7d1ed}
+.search input{color:#fff}.search input::placeholder{color:#8d8ba2}
+.hero{background:linear-gradient(115deg,rgba(15,17,34,.62),rgba(9,12,25,.26))}
+.hero-grid{opacity:.42}.hero h1,.section h2,.about h2{color:#f5f3ff}
+.hero-copy>p,.about-copy>p{color:#b2afc4}
+.hero-stats span{color:#a5a1b8}
+.ticker{background:rgba(12,14,28,.48);border-color:rgba(167,139,250,.15);color:#9692aa}
+.discovery-card,.product-card,.public-review,.step-card,.admin-stats>div,.admin-panel{background:linear-gradient(145deg,rgba(23,25,46,.88),rgba(12,15,29,.9));border:1px solid rgba(167,139,250,.2);color:#f4f1ff;box-shadow:0 16px 44px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.055)}
+.discovery-card{background:linear-gradient(125deg,rgba(31,25,58,.92),rgba(13,20,37,.9))}
+.discovery-card>strong,.discovery-bottom>b,.product-info h3,.public-review h3,.step-card h3{color:#f5f3ff}
+.discovery-copy,.discovery-kicker,.discovery-bottom>b,.product-info p,.public-review>p,.step-card p{color:#aaa8bd}
+.discovery-icon{background:rgba(124,58,237,.14);color:#c4b5fd;border-color:rgba(167,139,250,.25)}
+.discovery-bottom>span,.premium-card .discovery-bottom>span{color:#c4b5fd}
+.cat{background:rgba(18,20,38,.82);border-color:rgba(167,139,250,.2);color:#c3bfd3}
+.cat.active,.cat:hover{background:rgba(124,58,237,.18);border-color:#9b7bff;color:#eee7ff}
+.product-image{background:#15172a}.product-card:hover{border-color:rgba(167,139,250,.55);box-shadow:0 18px 45px rgba(0,0,0,.3)}
+.product-info{color:#f5f3ff}.product-info p{color:#aaa8bd}.product-foot{border-color:rgba(167,139,250,.17)}.product-foot b{color:#f5f3ff}
+.banner{background:radial-gradient(ellipse at 85% 50%,rgba(56,189,248,.18),transparent 42%),linear-gradient(110deg,#21163b,#11152a 65%,#0b1b2d);border-color:rgba(167,139,250,.28)}
+.banner h2,.banner p{color:#f5f3ff}.banner h2 em{color:#c4b5fd}
+.about{border-color:rgba(167,139,250,.17)}.trust-points span{color:#c9c4d8}
+.site-footer,footer{color:#aaa8bd;border-color:rgba(167,139,250,.16)}.footer-links button{color:#c4bfd4}.social-follow>span,.copyright,.footer-note{color:#9996ad}
+.social-follow a{background:rgba(20,22,40,.8);border-color:rgba(167,139,250,.25);color:#c4b5fd}
+.overlay{background:rgba(2,3,10,.78)}
+.modal{background:rgba(15,17,34,.96);border-color:rgba(167,139,250,.3);color:#f5f3ff;box-shadow:0 35px 100px rgba(0,0,0,.55)}
+.modal-product-copy p,.form-modal>p,.form-modal label{color:#bcb8ce}.price-large{color:#fff}
+.close{background:rgba(28,29,50,.9);border-color:rgba(167,139,250,.2);color:#eee}
+.form-modal input,.form-modal textarea,.form-modal select,.admin-form input,.admin-form textarea,.admin-form select,.order-controls select,.category-form input{background:#0b0d1b;border-color:rgba(167,139,250,.24);color:#f5f3ff}
+.form-modal input:focus,.form-modal textarea:focus{border-color:#a78bfa;box-shadow:0 0 0 3px rgba(167,139,250,.13)}
+.contact-option{background:rgba(24,26,48,.8);border-color:rgba(167,139,250,.23);color:#d8ccff}
+.admin-shell{background:#090b17;color:#f5f3ff}.admin-side{background:#0d1020;border-color:rgba(167,139,250,.18)}
+.admin-menu button,.signout{color:#aaa8bd}.admin-menu button.selected,.admin-menu button:hover{background:rgba(124,58,237,.2);color:#e8ddff}
+.admin-main,.admin-top h2,.admin-panel h3,.admin-stats b{color:#f5f3ff}.admin-stats span,.admin-item small{color:#a5a1b8}
+.rank-row,.admin-item{color:#d2cee0;border-color:rgba(167,139,250,.15)}.rank-row b,.mini-link{color:#c4b5fd}
+.order-card{background:rgba(20,22,40,.72);border-color:rgba(167,139,250,.18)}.order-card p,.review-admin p{color:#b4b0c5}
+.status{background:rgba(124,58,237,.18);color:#d8ccff}.status.approved,.status.delivered,.status.paid{background:rgba(22,101,52,.24);color:#86efac}.status.rejected,.status.cancelled{background:rgba(153,27,27,.22);color:#fda4af}
+.edit-icon{border-color:rgba(167,139,250,.3);color:#c4b5fd}.danger-icon{border-color:rgba(248,113,113,.35);color:#fda4af}
+.featured-toggle,.fast-order-option{background:rgba(23,25,46,.9);border-color:rgba(167,139,250,.22)}.featured-toggle b,.fast-order-toggle b,.order-price-summary .order-total-label{color:#f5f3ff}.featured-toggle small,.fast-order-toggle small,.order-price-summary{color:#aaa8bd}.order-price-summary b{color:#e5e1f0}.order-price-summary .order-total-value{color:#c4b5fd}
+.mobile-nav{background:#0d1020;border-color:rgba(167,139,250,.2);color:#f5f3ff}
+.btn.primary{background:linear-gradient(110deg,#c4b5fd,#67d8ff);color:#090914;box-shadow:0 8px 28px rgba(139,92,246,.22)}
+.btn.outline{border-color:rgba(167,139,250,.3);color:#e5e1f0}
+button,.btn,a.btn{border-color:rgba(167,139,250,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 5px 18px rgba(0,0,0,.14)}
+button:hover,.btn:hover,a.btn:hover{border-color:rgba(167,139,250,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 8px 26px rgba(124,58,237,.17)}
+button:focus-visible,.btn:focus-visible,a.btn:focus-visible{outline:3px solid rgba(167,139,250,.4)}
+.toast{background:#e9ddff;color:#171126}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
