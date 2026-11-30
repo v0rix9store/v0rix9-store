@@ -648,3 +648,67 @@ button:active,.btn:active,.cat:active,.store-tab:active,.icon-btn:active,.menu-b
     animation: none !important;
   }
 }
+
+
+/* V0RIX9 — smoother mobile motion, tuned to avoid scroll jank */
+@keyframes v9-mobile-enter {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@media (max-width: 650px) {
+  /* Avoid blur/filter animation on mobile GPUs */
+  main, .route-page, .admin-main,
+  .hero-copy > *, .hero-art, .section-head, .route-heading,
+  .product-detail-copy, .discovery-card, .category-row > *,
+  .category-page-grid > *, .product-grid > *, .route-product-grid > *,
+  .step-card, .public-review, .admin-panel, .admin-stats > *,
+  .banner, .ticker {
+    animation-name: v9-mobile-enter !important;
+    animation-duration: .42s !important;
+    animation-timing-function: cubic-bezier(.22,.7,.25,1) !important;
+    animation-fill-mode: both !important;
+    filter: none !important;
+  }
+  .hero-copy > h1 { animation-delay: .04s !important; }
+  .hero-copy > p { animation-delay: .08s !important; }
+  .hero-copy > .hero-cta { animation-delay: .12s !important; }
+
+  /* Keep the hero atmosphere calm; stop decorative infinite GPU work */
+  .orb-one, .orb-two, .float-tag, .pulse, .ticker i, .btn.primary {
+    animation: none !important;
+  }
+  .glass-card { animation: v9-float 14s ease-in-out infinite !important; }
+  .glass-card, .product-card, .category-page-card, .discovery-card,
+  .step-card, .public-review, .banner, .modal {
+    will-change: auto;
+  }
+
+  /* Fast, subtle touch feedback — no expensive shadow/filter repaint */
+  .product-card, .category-page-card, .discovery-card, .step-card,
+  .public-review, .related-links > a, .btn, .cat, .store-tab,
+  .icon-btn, .menu-btn, .top-actions button {
+    transition: transform .16s cubic-bezier(.2,.7,.25,1),
+      border-color .16s ease, background-color .16s ease !important;
+  }
+  .product-card:active, .category-page-card:active, .discovery-card:active,
+  .step-card:active, .public-review:active, .related-links > a:active {
+    transform: scale(.99);
+    box-shadow: none !important;
+  }
+  .btn:active, .cat:active, .store-tab:active, .icon-btn:active,
+  .menu-btn:active, .top-actions button:active { transform: scale(.97); }
+  .product-image img, .category-page-card > img,
+  .product-detail-image img { transition: transform .28s ease !important; }
+  .product-card:hover, .category-page-card:hover, .public-review:hover,
+  .step-card:hover, .discovery-card:hover, .related-links > a:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+@media (max-width: 650px) and (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
