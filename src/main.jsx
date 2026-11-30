@@ -58,9 +58,9 @@ function App(){
  const routeParts=window.location.pathname.split('/').filter(Boolean);
  const pageType=routeParts[0]||'';
  const routeSlug=decodeURIComponent(routeParts[1]||'');
- const routeCategory=categories.find(c=>slugify(c.slug||c.name)===routeSlug);
+ const routeCategory=routeSlug==='all'?{id:'all',name:'All products',description:'Browse every available digital product in the store.'}:categories.find(c=>slugify(c.slug||c.name)===routeSlug);
  const routeProduct=products.find(p=>slugify(p.slug||p.name)===routeSlug);
- const categoryProducts=routeCategory?products.filter(p=>p.category_id===routeCategory.id):[];
+ const categoryProducts=routeCategory?(routeCategory.id==='all'?products:products.filter(p=>p.category_id===routeCategory.id)):[];
  useEffect(()=>{if(pageType==='product'&&routeProduct&&!loading){setRecentlyViewed(current=>[routeProduct.id,...current.filter(x=>x!==routeProduct.id)].slice(0,12));trackView(routeProduct);}},[pageType,routeProduct?.id,loading]);
  useEffect(()=>{if(pageType==='product'&&routeProduct)document.title=routeProduct.name+' · V0RIX9 STORE';else if(pageType==='category'&&routeCategory)document.title=routeCategory.name+' · V0RIX9 STORE';},[pageType,routeProduct?.id,routeCategory?.id]);
  if(pageType==='category'||pageType==='product'){
