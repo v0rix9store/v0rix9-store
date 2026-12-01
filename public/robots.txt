@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://v0rix9-store.v0rix9-store.workers.dev/sitemap.xml
