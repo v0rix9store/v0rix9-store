@@ -66,6 +66,29 @@ function App(){
  const isAdmin=!!session?.user?.app_metadata?.role && session.user.app_metadata.role==='admin';
  const notify=m=>{setToast(m);setTimeout(()=>setToast(''),3200)};
  async function load(){ if(!supabase){setLoading(false);return;} setLoading(true); try{const [p,c,r]=await Promise.all([supabase.from('products').select('*').eq('status','published').order('created_at',{ascending:false}),supabase.from('categories').select('*').eq('is_active',true).order('sort_order'),supabase.from('reviews').select('*').eq('status','approved').order('created_at',{ascending:false})]);if(p.error)throw p.error;if(c.error)throw c.error;setProducts(p.data||[]);setCategories(c.data||[]);setReviews(r.data||[]);}catch(error){console.error('Store data load failed:',error);notify('Store data could not load. Please refresh and try again.');}finally{setLoading(false);} }
+ useEffect(()=>{
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce)return;
+  const selector='.hero,.section,.products-section,.discovery-section,.how-it-works,.testimonials,.about,.faq-section,.banner,.site-footer,.product-card,.category-page-card,.step-card,.public-review,.route-page,.product-detail-layout,.admin-panel,.admin-stats>div';
+  let observer;
+  const reveal=()=>{
+   const nodes=document.querySelectorAll(selector);
+   nodes.forEach((node,index)=>{
+    if(node.dataset.scrollReveal)return;
+    node.dataset.scrollReveal='true';
+    node.classList.add('v9-scroll-reveal');
+    if(node.matches('.product-card,.category-page-card,.step-card,.public-review'))node.style.setProperty('--v9-reveal-delay',(index%8)*55+'ms');
+    observer.observe(node);
+   });
+  };
+  observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('v9-revealed');observer.unobserve(entry.target)}
+  }),{threshold:0.035,rootMargin:'0px 0px -24px 0px'});
+  reveal();
+  const mutations=new MutationObserver(reveal);
+  mutations.observe(document.body,{childList:true,subtree:true});
+  return()=>{observer.disconnect();mutations.disconnect()};
+ },[]);
  useEffect(()=>{load(); if(!supabase)return; supabase.auth.getSession().then(({data})=>setSession(data.session)); const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>subscription.unsubscribe();},[]);
  useEffect(()=>{const privateRoute=window.location.pathname==='/control-panel';if(privateRoute){setModal('adminLogin');const robots=document.querySelector('meta[name="robots"]');if(robots)robots.setAttribute('content','noindex,nofollow');}},[]);
  useEffect(()=>{const privateRoute=window.location.pathname==='/control-panel';document.title=privateRoute||modal==='admin'?'Private Admin · V0RIX9 STORE':'V0RIX9 STORE — Digital, Elevated';},[modal]);
