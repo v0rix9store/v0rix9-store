@@ -1591,3 +1591,13 @@ html[data-theme="dark"] .feedback-admin-meta select{background:#0b1422;color:#f4
  .mobile-feedback-fab>svg:last-child{color:#8de5ff}
  body{padding-bottom:88px}
 }
+
+
+/* Matching small icons across every primary navigation item */
+.top nav{align-items:center}
+.top nav>a{display:inline-flex;align-items:center;gap:6px}
+.top nav>a>svg{width:14px;height:14px;flex:0 0 auto;opacity:.82}
+.top nav .nav-feedback{gap:6px}
+.mobile-nav a,.mobile-nav .mobile-feedback-link{gap:9px}
+.mobile-nav a>svg,.mobile-nav .mobile-feedback-link>svg{width:15px;height:15px;flex:0 0 auto;opacity:.85}
+.feedback-modal form input[type="tel"]{letter-spacing:.02em}
