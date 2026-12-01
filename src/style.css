@@ -1550,3 +1550,22 @@ html[data-theme="dark"] .theme-toggle:hover{background:#263650!important}
 .admin-toolbar .btn{white-space:nowrap}
 @media(max-width:700px){.admin-toolbar{align-items:stretch}.admin-toolbar h3{width:100%}.admin-toolbar input,.admin-toolbar select,.admin-toolbar .btn{width:100%;min-width:0}}
 html[data-theme="dark"] .admin-toolbar input,html[data-theme="dark"] .admin-toolbar select{background:#0b1422;color:#f4f6fc;border-color:#35465e}
+
+
+/* Customer feedback and suggestions */
+.footer-feedback-link{display:inline-flex;align-items:center;gap:7px;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-size:inherit;cursor:pointer}
+.footer-feedback-link:hover{color:#8e7bff}
+.feedback-modal{max-height:min(88vh,850px);overflow:auto}
+.feedback-modal form{display:grid;gap:13px}
+.feedback-modal form label{display:grid;gap:7px}
+.feedback-admin-item{padding:17px 0;border-top:1px solid #e6eaf1}
+.feedback-admin-head,.feedback-admin-meta,.feedback-admin-meta>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.feedback-admin-head small{margin-left:auto;color:#78849a;font-size:11px}
+.feedback-admin-item>p{margin:12px 0;color:#34415a;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.feedback-admin-meta{justify-content:space-between;color:#78849a;font-size:12px}
+.feedback-admin-meta select{padding:8px 10px;border:1px solid #dfe5ef;border-radius:9px;background:#fff;color:#26334a;font:inherit;font-size:12px;text-transform:capitalize}
+html[data-theme="dark"] .feedback-admin-item{border-color:#2a394f}
+html[data-theme="dark"] .feedback-admin-item>p{color:#e4eaf4}
+html[data-theme="dark"] .feedback-admin-head small,html[data-theme="dark"] .feedback-admin-meta{color:#aab6c9}
+html[data-theme="dark"] .feedback-admin-meta select{background:#0b1422;color:#f4f6fc;border-color:#35465e}
+@media(max-width:650px){.feedback-admin-head small{width:100%;margin-left:0}.feedback-admin-meta{align-items:flex-start}.feedback-admin-meta>div{width:100%}.feedback-admin-meta select{flex:1}}
