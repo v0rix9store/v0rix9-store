@@ -1601,3 +1601,29 @@ html[data-theme="dark"] .feedback-admin-meta select{background:#0b1422;color:#f4
 .mobile-nav a,.mobile-nav .mobile-feedback-link{gap:9px}
 .mobile-nav a>svg,.mobile-nav .mobile-feedback-link>svg{width:15px;height:15px;flex:0 0 auto;opacity:.85}
 .feedback-modal form input[type="tel"]{letter-spacing:.02em}
+
+
+/* Desktop stability: one admin scroll area, compact fixed sidebar, sticky toolbar */
+.admin-shell{height:100dvh;min-height:0;overflow:hidden;grid-template-columns:220px minmax(0,1fr);overscroll-behavior:none}
+.admin-side{height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.admin-main{height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-behavior:auto}
+.admin-top{position:sticky;top:-1px;z-index:8;padding:12px 0 14px;margin:-12px 0 22px;background:rgba(9,10,17,.96);backdrop-filter:blur(14px)}
+html[data-theme="light"] .admin-top{background:rgba(255,255,255,.96)}
+.admin-stats{gap:10px;margin-bottom:14px}
+.admin-stats>div{padding:15px}
+.admin-stats b{font-size:25px;margin-top:8px}
+.admin-panel{padding:18px;margin-bottom:12px}
+.feedback-modal{width:min(560px,calc(100vw - 40px));max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.feedback-modal form{padding-bottom:2px}
+.feedback-modal form button{position:sticky;bottom:0;z-index:2;box-shadow:0 -8px 18px rgba(8,9,16,.16)}
+@media(max-width:900px){
+ .admin-shell{grid-template-columns:190px minmax(0,1fr)}
+}
+@media(max-width:650px){
+ .admin-shell{height:100dvh;grid-template-columns:minmax(0,1fr);overflow:hidden}
+ .admin-side{height:auto;min-height:0;max-height:112px;overflow:hidden;padding:12px}
+ .admin-menu{margin:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+ .admin-main{height:auto;min-height:0;overflow-y:auto;padding:16px 4%}
+ .admin-top{top:-1px;gap:8px;flex-wrap:wrap}
+ .feedback-modal{width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}
+}
