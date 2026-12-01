@@ -1578,3 +1578,16 @@ html[data-theme="dark"] .feedback-admin-meta select{background:#0b1422;color:#f4
 /* Feedback entry inside the mobile navigation */
 .mobile-nav .mobile-feedback-link{min-height:44px;display:flex;align-items:center;gap:9px;padding:0;border:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
 .mobile-nav .mobile-feedback-link:hover{color:#a78bfa}
+
+
+/* Fixed, easy-to-find feedback action on phones */
+.mobile-feedback-fab{display:none}
+@media(max-width:650px){
+ .mobile-feedback-fab{display:flex;position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;min-height:64px;align-items:center;gap:13px;padding:11px 17px;border:1px solid rgba(167,139,250,.45);border-radius:15px;background:linear-gradient(110deg,#21163c,#10283a);color:#fff;box-shadow:0 12px 36px rgba(5,5,15,.35);text-align:left}
+ .mobile-feedback-fab>span{display:grid;gap:3px;flex:1}
+ .mobile-feedback-fab b{font-size:13px;letter-spacing:.01em}
+ .mobile-feedback-fab small{font-size:10px;color:#c8c1dc;font-weight:500}
+ .mobile-feedback-fab>svg:first-child{color:#c4a8ff;width:22px;height:22px}
+ .mobile-feedback-fab>svg:last-child{color:#8de5ff}
+ body{padding-bottom:88px}
+}
