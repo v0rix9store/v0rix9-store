@@ -1573,3 +1573,8 @@ html[data-theme="dark"] .feedback-admin-meta select{background:#0b1422;color:#f4
 /* Prominent feedback entry in the main navigation */
 .top nav .nav-feedback{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid rgba(139,116,255,.42);border-radius:999px;background:rgba(139,116,255,.12);color:inherit;font:inherit;font-size:inherit;font-weight:650;cursor:pointer;white-space:nowrap}
 .top nav .nav-feedback:hover{background:rgba(139,116,255,.22);color:#9d8aff}
+
+
+/* Feedback entry inside the mobile navigation */
+.mobile-nav .mobile-feedback-link{min-height:44px;display:flex;align-items:center;gap:9px;padding:0;border:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.mobile-nav .mobile-feedback-link:hover{color:#a78bfa}
