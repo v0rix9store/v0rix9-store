@@ -1569,3 +1569,7 @@ html[data-theme="dark"] .feedback-admin-item>p{color:#e4eaf4}
 html[data-theme="dark"] .feedback-admin-head small,html[data-theme="dark"] .feedback-admin-meta{color:#aab6c9}
 html[data-theme="dark"] .feedback-admin-meta select{background:#0b1422;color:#f4f6fc;border-color:#35465e}
 @media(max-width:650px){.feedback-admin-head small{width:100%;margin-left:0}.feedback-admin-meta{align-items:flex-start}.feedback-admin-meta>div{width:100%}.feedback-admin-meta select{flex:1}}
+
+/* Prominent feedback entry in the main navigation */
+.top nav .nav-feedback{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid rgba(139,116,255,.42);border-radius:999px;background:rgba(139,116,255,.12);color:inherit;font:inherit;font-size:inherit;font-weight:650;cursor:pointer;white-space:nowrap}
+.top nav .nav-feedback:hover{background:rgba(139,116,255,.22);color:#9d8aff}
