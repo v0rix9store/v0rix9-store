@@ -1517,3 +1517,27 @@ html[data-theme="dark"] .theme-toggle:hover{background:#263650!important}
  .product-card,.product-image img,.category-page-card,.discovery-card,.step-card,.public-review{transition:none!important}
  .product-card:hover,.category-page-card:hover,.discovery-card:hover,.step-card:hover,.public-review:hover{transform:none}
 }
+
+
+/* V0RIX9 STORE — scroll-reactive reveal system */
+.v9-scroll-reveal{
+ opacity:0;
+ transform:translate3d(0,34px,0) scale(.985);
+ filter:blur(5px);
+ transition:opacity .72s cubic-bezier(.2,.7,.2,1),transform .82s cubic-bezier(.2,.7,.2,1),filter .72s ease;
+ transition-delay:var(--v9-reveal-delay,0ms);
+ will-change:opacity,transform,filter;
+}
+.v9-scroll-reveal.v9-revealed{
+ opacity:1;
+ transform:translate3d(0,0,0) scale(1);
+ filter:blur(0);
+}
+.product-card.v9-scroll-reveal{transform:translate3d(0,28px,0) scale(.975)}
+.product-card.v9-scroll-reveal.v9-revealed{transform:translate3d(0,0,0) scale(1)}
+@media(max-width:650px){
+ .v9-scroll-reveal{transform:translate3d(0,22px,0) scale(.99);filter:blur(3px);transition-duration:.58s,.65s,.58s}
+}
+@media(prefers-reduced-motion:reduce){
+ .v9-scroll-reveal,.product-card.v9-scroll-reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important;will-change:auto}
+}
