@@ -122,7 +122,7 @@ function App(){
  function toggleWishlist(id){setWishlist(current=>current.includes(id)?current.filter(x=>x!==id):[id,...current]);notify(wishlist.includes(id)?'Removed from wishlist.':'Added to your wishlist.');}
  const productPath=p=>'/product/'+encodeURIComponent(slugify(p.slug||p.name)+'-'+p.id);
  const categoryPath=c=>'/category/'+encodeURIComponent(slugify(c.slug||c.name)+'-'+c.id);
- function openProduct(p){setSelected(p);setRecentlyViewed(current=>[p.id,...current.filter(x=>x!==p.id)].slice(0,12));trackView(p);window.location.href=productPath(p);}
+ function openProduct(p){setSelected(p);setRecentlyViewed(current=>[p.id,...current.filter(x=>x!==p.id)].slice(0,12));window.location.href=productPath(p);}
  async function shareProduct(p){const url=window.location.origin+productPath(p);const data={title:p.name,text:`${p.name} · ${money(p.price)} at V0RIX9 STORE`,url};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(`${data.text}\n${url}`);notify('Product link copied.');}}catch(error){if(error?.name!=='AbortError')notify('Could not share right now.');}}
  const image=p=>p.image_url||'';
  const routeParts=window.location.pathname.split('/').filter(Boolean);
