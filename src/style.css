@@ -1720,3 +1720,19 @@ body{background-image:radial-gradient(ellipse at 15% 8%,rgba(91,65,180,.16),tran
 .demo-review-label{display:inline-flex;margin:0 0 13px;padding:6px 9px;border:1px solid rgba(114,228,255,.25);border-radius:999px;color:#8edff0;background:rgba(63,172,202,.08);font:8px 'DM Mono',monospace;letter-spacing:.1em}
 .demo-review .review-stars{color:#bba1ff;letter-spacing:3px}
 .demo-review .review-author small{color:#8f91a9}
+
+
+/* Seven-day activity chart */
+.activity-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;align-items:end;min-height:150px;padding:18px 4px 4px}
+.activity-day{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+.activity-bars{height:112px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:5px;border-bottom:1px solid var(--line);padding:0 3px}
+.activity-bars span{display:block;width:min(17px,38%);min-height:4px;border-radius:5px 5px 2px 2px;transition:height .25s ease}
+.activity-view-bar{background:linear-gradient(180deg,var(--violet),rgba(156,114,255,.35))}
+.activity-order-bar{background:linear-gradient(180deg,var(--blue),rgba(83,215,255,.35))}
+.activity-day small{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.activity-legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;color:var(--muted);font-size:11px}
+.activity-legend span{display:inline-flex;align-items:center;gap:7px}
+.activity-legend i{display:inline-block;width:8px;height:8px;border-radius:3px}
+.activity-legend .view-key{background:var(--violet)}
+.activity-legend .order-key{background:var(--blue)}
+@media(max-width:520px){.activity-chart{gap:7px;min-height:128px}.activity-bars{height:90px;gap:3px}.activity-day small{font-size:9px}.activity-legend{gap:12px}}
