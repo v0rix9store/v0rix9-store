@@ -49,7 +49,7 @@ function Scene3D(){
 }
 
 function App(){
- const [theme,setTheme]=useState(()=>{try{return localStorage.getItem('v0rix9-theme')==='dark'?'dark':'light'}catch{return 'light'}});
+ const [theme,setTheme]=useState(()=>{try{return localStorage.getItem('v0rix9-theme')==='light'?'light':'dark'}catch{return 'dark'}});
  useEffect(()=>{document.documentElement.dataset.theme=theme;try{localStorage.setItem('v0rix9-theme',theme)}catch{}},[theme]);
  const toggleTheme=()=>setTheme(current=>current==='light'?'dark':'light');
  const [products,setProducts]=useState([]),[categories,setCategories]=useState([]),[reviews,setReviews]=useState([]),[adminReviews,setAdminReviews]=useState([]),[orders,setOrders]=useState([]),[views,setViews]=useState([]),[feedbackItems,setFeedbackItems]=useState([]);
