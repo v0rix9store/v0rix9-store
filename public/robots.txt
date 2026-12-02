@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /control-panel
 
 Sitemap: https://v0rix9-store.v0rix9-store.workers.dev/sitemap.xml
