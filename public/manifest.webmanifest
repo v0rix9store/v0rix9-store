@@ -1,17 +1,16 @@
 {
-  "name": "V0RIX9 STORE",
+  "name": "V0RIX9 — Digital Store",
   "short_name": "V0RIX9",
-  "description": "A curated digital marketplace for creator resources, learning materials and useful tools.",
+  "description": "Mobile-first digital vault for free and paid creator assets, tools, courses, and bundles.",
   "start_url": "/",
-  "scope": "/",
   "display": "standalone",
-  "background_color": "#080910",
-  "theme_color": "#080910",
+  "background_color": "#050507",
+  "theme_color": "#e11d48",
   "icons": [
     {
-      "src": "/v0rix9-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/v0rix9-logo1.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
