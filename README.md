@@ -37,10 +37,10 @@ Do not put a Supabase `service_role` or secret key in `.env` or frontend code. T
 ## Before publishing
 
 - Replace the placeholder WhatsApp number (`91XXXXXXXXXX`) and Instagram username in `src/main.jsx`.
-- Set your real product categories and products in the Admin console.
+- Set your real product categories and products in the Admin console.  
 - Review Supabase Auth settings and disable public account signups if not needed.
 - Add a privacy policy and terms/contact details before accepting customer information.
 
 ## Database
 
-The initial schema and RLS policies are deployed in the linked Supabase project as migration `v0rix9_store_initial_schema`.
+The initial schema and RLS policies are deployed in the linked Supabase project as migration `v0rix9_store_initial_schema`. 
