@@ -2626,3 +2626,158 @@ html[data-theme="dark"] .tint-amber, :root .tint-amber { background: linear-grad
     max-width: 240px;
   }
 }
+/* =========================================================
+   MOBILE SCREEN-FIT & ZERO HORIZONTAL OVERFLOW PATCH
+   ========================================================= */
+html,
+body,
+#root,
+main {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.pdp-grid > *,
+.product-grid > *,
+.qv-grid > *,
+.admin-layout > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pdp-media-frame,
+.ap-gallery-stage,
+.ap-showcase-media,
+.qv-media {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.pdp-media-frame img,
+.ap-gallery-stage img,
+.qv-media img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  background: var(--bg-subtle);
+}
+
+@media (max-width: 720px) {
+  .product-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pdp-grid,
+  .pdp-reviews-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pdp-media-frame {
+    max-width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+  .ap-carousel-track .ap-gallery-card {
+    flex: 0 0 min(78vw, 290px);
+  }
+  .ap-carousel-track .ap-showcase-card {
+    flex: 0 0 min(84vw, 330px);
+  }
+}
+/* =========================================================
+   UNIVERSAL IMAGE FIT — ZERO CROPPING FOR ALL ASPECT RATIOS
+   ========================================================= */
+.ap-showcase-media,
+.ap-showcase-media.square-fit,
+.ap-gallery-stage,
+.pdp-media-frame,
+.qv-media {
+  background: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ap-showcase-media img,
+.ap-showcase-media.square-fit img,
+.ap-gallery-stage img,
+.pdp-media-frame img,
+.qv-media img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+}
+/* =========================================================
+   MOBILE SCREEN-FIT + UNIVERSAL IMAGE RATIO FIX (ALL SIZES)
+   ========================================================= */
+html,
+body,
+#root,
+main {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.pdp-grid > *,
+.product-grid > *,
+.qv-grid > *,
+.admin-layout > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pdp-media-frame,
+.ap-gallery-stage,
+.qv-media {
+  width: 100%;
+  max-width: 100%;
+  background: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ap-showcase-media,
+.ap-showcase-media.square-fit {
+  width: auto;
+  max-width: calc(100% - 36px);
+  background: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ap-showcase-media img,
+.ap-showcase-media.square-fit img,
+.ap-gallery-stage img,
+.pdp-media-frame img,
+.qv-media img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+}
+
+@media (max-width: 720px) {
+  .product-grid,
+  .pdp-grid,
+  .pdp-reviews-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pdp-media-frame {
+    aspect-ratio: 4 / 3;
+  }
+  .ap-carousel-track .ap-gallery-card {
+    flex: 0 0 min(78vw, 290px);
+  }
+  .ap-carousel-track .ap-showcase-card {
+    flex: 0 0 min(84vw, 330px);
+  }
+}

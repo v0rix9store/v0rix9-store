@@ -1,6 +1,6 @@
 // src/services/supabase.js
 import { createClient } from '@supabase/supabase-js';
-import { attachFreeLink, isSafeUrl, slugify } from '../config/site';
+import { attachFreeLink, slugify } from '../config/site';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseKey =
@@ -17,6 +17,36 @@ function requireDb() {
     throw new Error('Supabase .env file root folder mein add karein.');
   }
   return supabase;
+}
+
+function isValidHttpUrl(raw = '') {
+  try {
+    const u = new URL(String(raw).trim());
+    return u.protocol === 'https:' || u.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+async function ensureUniqueSlug(db, table, rawName, excludeId = null) {
+  const base = slugify(rawName) || 'item';
+  let query = db.from(table).select('id,slug').ilike('slug', `${base}%`);
+  const { data } = await query;
+
+  const taken = new Set(
+    (data || [])
+      .filter((row) => !excludeId || row.id !== excludeId)
+      .map((row) => String(row.slug || '').toLowerCase())
+  );
+
+  if (!taken.has(base.toLowerCase())) return base;
+
+  for (let i = 2; i <= 50; i++) {
+    const candidate = `${base}-${i}`;
+    if (!taken.has(candidate.toLowerCase())) return candidate;
+  }
+
+  return `${base}-${Date.now().toString(36).slice(-5)}`;
 }
 
 export async function fetchStorefrontData() {
@@ -76,7 +106,6 @@ export async function submitFeedbackRequest(payload) {
   if (error) throw error;
 }
 
-// Option A (Zero SQL): saves newsletter signup cleanly inside feedback_requests
 export async function subscribeNewsletter(email) {
   const db = requireDb();
   const cleanEmail = email.trim().toLowerCase();
@@ -146,30 +175,43 @@ export async function getPrivateDownloadUrl(productId) {
 
 export async function saveAdminProduct({ form, imageFile, editingId }) {
   const db = requireDb();
+
+  const cleanName = String(form.name || '').trim();
+  if (!cleanName) throw new Error('Product title is required.');
+
+  const price = Math.max(0, Number(form.price || 0));
+  if (!Number.isFinite(price)) throw new Error('Enter a valid price.');
+
+  const freeLink = String(form.free_download_url || '').trim();
+  const paidLink = String(form.download_url || '').trim();
+
+  // Validate links BEFORE writing to database so partial/orphan products never happen
+  if (price === 0 && freeLink && !isValidHttpUrl(freeLink)) {
+    throw new Error('Free download link must start with https:// or http://');
+  }
+  if (price > 0 && paidLink && !isValidHttpUrl(paidLink)) {
+    throw new Error('Download link must start with https:// or http://');
+  }
+
   let imageUrl = form.image_url || '';
   if (imageFile) {
     imageUrl = await uploadImageToBucket(imageFile);
   }
 
-  const price = Math.max(0, Number(form.price || 0));
-  const freeLink = (form.free_download_url || '').trim();
-  if (price === 0 && freeLink && !isSafeUrl(freeLink)) {
-    throw new Error('Free download link must start with https://');
-  }
-
+  const uniqueSlug = await ensureUniqueSlug(db, 'products', cleanName, editingId);
   const finalDescription =
     price === 0 ? attachFreeLink(form.description, freeLink) : attachFreeLink(form.description, '');
 
   const payload = {
-    name: form.name.trim(),
-    slug: slugify(form.name),
+    name: cleanName,
+    slug: uniqueSlug,
     category_id: form.category_id || null,
-    short_description: form.short_description.trim(),
+    short_description: String(form.short_description || '').trim(),
     description: finalDescription,
     price,
     image_url: imageUrl,
     status: form.status || 'published',
-    product_type: form.product_type || 'digital',
+    product_type: String(form.product_type || 'Digital Asset').trim() || 'Digital Asset',
     is_featured: Boolean(form.is_featured),
   };
 
@@ -181,12 +223,8 @@ export async function saveAdminProduct({ form, imageFile, editingId }) {
   if (error) throw error;
 
   const productId = editingId || saved?.id;
-  const paidLink = (form.download_url || '').trim();
 
   if (price > 0 && paidLink) {
-    if (!/^https:\/\/drive\.google\.com\//.test(paidLink)) {
-      throw new Error('Paid Google Drive link must start with https://drive.google.com/');
-    }
     const { error: linkErr } = await db
       .from('product_downloads')
       .upsert(
@@ -201,18 +239,25 @@ export async function saveAdminProduct({ form, imageFile, editingId }) {
 
 export async function saveAdminCategory({ form, imageFile, editingId }) {
   const db = requireDb();
+  const cleanName = String(form.name || '').trim();
+  if (!cleanName) throw new Error('Category name is required.');
+
   let imageUrl = form.image_url || '';
   if (imageFile) {
     imageUrl = await uploadImageToBucket(imageFile, 'categories');
   }
+
+  const uniqueSlug = await ensureUniqueSlug(db, 'categories', cleanName, editingId);
   const payload = {
-    name: form.name.trim(),
-    slug: slugify(form.name),
+    name: cleanName,
+    slug: uniqueSlug,
     image_url: imageUrl,
   };
+
   const query = editingId
     ? db.from('categories').update(payload).eq('id', editingId)
     : db.from('categories').insert(payload);
+
   const { error } = await query;
   if (error) throw error;
 }

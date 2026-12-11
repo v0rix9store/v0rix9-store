@@ -59,7 +59,6 @@ export function normalizeProductTitle(raw = '') {
     .map((word) => {
       const lower = word.toLowerCase();
       if (TYPO_MAP[lower]) return TYPO_MAP[lower];
-      // Preserve patterns like 500TB, 4000+, 100GB
       if (/^\d+(tb|gb|mb|k)\+?$/i.test(word)) return word.toUpperCase();
       if (/^[A-Z0-9+&-]{2,}$/.test(word) && word.length <= 5) return word;
       return word.charAt(0).toUpperCase() + word.slice(1);
@@ -125,7 +124,6 @@ function detectAssetType(text) {
   return 'Digital Asset';
 }
 
-// Local deterministic AI generator (works instantaneously with zero API setup)
 function buildSmartDraft(promptText, categories, isFree) {
   const cleanTitle = normalizeProductTitle(promptText) || 'Curated Digital Bundle';
   const productType = detectAssetType(cleanTitle);
@@ -134,7 +132,7 @@ function buildSmartDraft(promptText, categories, isFree) {
 
   const shortDescription = isFree
     ? `Free verified ${productType.toLowerCase()} — download instantly on mobile or PC with zero checkout.`
-    : `Curated ${productType.toLowerCase()} built to save hours of work — instant Google Drive unlock after checkout.`;
+    : `Curated ${productType.toLowerCase()} built to save hours of work — instant download unlock after checkout.`;
 
   const description = [
     `${cleanTitle} is carefully organized for creators, students, and builders who want fast, reliable digital assets without hunting across broken links.`,
@@ -143,7 +141,7 @@ function buildSmartDraft(promptText, categories, isFree) {
     '• Cleanly structured files ready to use on Mobile, Tablet & PC',
     isFree
       ? '• 100% Free instant direct access — no payment required'
-      : '• Instant verified Google Drive access unlocked right after Cashfree payment',
+      : '• Instant verified download link unlocked right after Cashfree payment',
     '• Direct human support on WhatsApp & Email if you ever need help',
   ].join('\n');
 
@@ -158,7 +156,6 @@ function buildSmartDraft(promptText, categories, isFree) {
   };
 }
 
-// Optional live Gemini API / custom AI worker call if configured in Admin AI Settings
 export async function generateProductWithAI({ rawInput, categories = [], isFree = false }) {
   const promptText = String(rawInput || '').trim();
   if (!promptText) {
@@ -168,7 +165,6 @@ export async function generateProductWithAI({ rawInput, categories = [], isFree 
   const fallback = buildSmartDraft(promptText, categories, isFree);
   const settings = getAISettings();
 
-  // 1. Custom Cloudflare AI Worker endpoint (recommended for production)
   if (settings.workerUrl && /^https:\/\//.test(settings.workerUrl.trim())) {
     try {
       const res = await fetch(settings.workerUrl.trim(), {
@@ -186,11 +182,10 @@ export async function generateProductWithAI({ rawInput, categories = [], isFree 
         return { ...fallback, ...json, source: 'Live AI Worker' };
       }
     } catch {
-      // Fall through cleanly to local engine
+      // Fall back to local engine
     }
   }
 
-  // 2. Direct Gemini API key (optional, stored only in admin's own browser localStorage)
   if (settings.geminiKey && settings.geminiKey.trim().length > 15) {
     try {
       const catNames = categories.map((c) => `${c.name} (id: ${c.id})`).join(', ');
@@ -226,20 +221,26 @@ export async function generateProductWithAI({ rawInput, categories = [], isFree 
         };
       }
     } catch {
-      // Fall back smoothly without interrupting admin workflow
+      // Fall back cleanly
     }
   }
 
   return fallback;
 }
 
-// Live Store Health Audit (finds real actionable issues + 1-click fixes)
 export function runStoreAudit({ products = [], categories = [], orders = [], reviews = [], feedback = [] }) {
   const issues = [];
+  const usedSlugs = new Set(products.map((item) => String(item.slug || '').toLowerCase()));
 
   products.forEach((p) => {
     const cleanName = normalizeProductTitle(p.name || '');
     if (cleanName && cleanName !== p.name) {
+      let nextSlug = slugify(cleanName) || 'item';
+      if (nextSlug !== String(p.slug || '').toLowerCase() && usedSlugs.has(nextSlug)) {
+        nextSlug = `${nextSlug}-${String(p.id).slice(0, 6)}`;
+      }
+      usedSlugs.add(nextSlug);
+
       issues.push({
         id: `title-${p.id}`,
         severity: 'high',
@@ -247,7 +248,7 @@ export function runStoreAudit({ products = [], categories = [], orders = [], rev
         productId: p.id,
         title: `Messy Title: "${p.name}"`,
         detail: `Suggested clean title: "${cleanName}"`,
-        fixPayload: { name: cleanName, slug: slugify(cleanName) },
+        fixPayload: { name: cleanName, slug: nextSlug },
       });
     }
 
@@ -260,7 +261,7 @@ export function runStoreAudit({ products = [], categories = [], orders = [], rev
         type: 'fix_short',
         productId: p.id,
         title: `Prefix Clutter in "${cleanName || p.name}"`,
-        detail: `Remove "Short Description:" prefix so cards look clean.`,
+        detail: 'Remove "Short Description:" prefix so cards look clean.',
         fixPayload: { short_description: fixedShort },
       });
     }
@@ -284,7 +285,7 @@ export function runStoreAudit({ products = [], categories = [], orders = [], rev
         type: 'edit_product',
         product: p,
         title: `Missing Free Download URL: "${cleanName || p.name}"`,
-        detail: 'Add a direct download link so users get instant access.',
+        detail: 'Add any valid https:// download link so users get instant access.',
       });
     }
 
@@ -347,9 +348,7 @@ export function runStoreAudit({ products = [], categories = [], orders = [], rev
     });
   }
 
-  const emptyCats = categories.filter(
-    (c) => !products.some((p) => p.category_id === c.id)
-  );
+  const emptyCats = categories.filter((c) => !products.some((p) => p.category_id === c.id));
   if (emptyCats.length > 0) {
     issues.push({
       id: 'empty-cats',
@@ -363,7 +362,11 @@ export function runStoreAudit({ products = [], categories = [], orders = [], rev
 
   const score = Math.max(
     40,
-    100 - issues.reduce((acc, item) => acc + (item.severity === 'high' ? 12 : item.severity === 'medium' ? 6 : 3), 0)
+    100 -
+      issues.reduce(
+        (acc, item) => acc + (item.severity === 'high' ? 12 : item.severity === 'medium' ? 6 : 3),
+        0
+      )
   );
 
   return { score, issues };
