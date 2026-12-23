@@ -4,6 +4,7 @@ import { SITE, slugify } from './config/site';
 import { useTheme } from './hooks/useTheme';
 import { fetchStorefrontData, isSupabaseConfigured } from './services/supabase';
 import Navbar from './components/Navbar';
+import AnimatedBackground from './components/AnimatedBackground';
 import Footer from './components/Footer';
 import { CheckoutModal, FeedbackModal, ReviewModal } from './components/Modals';
 import { QuickViewModal, WishlistDrawer } from './components/StoreOverlays';
@@ -269,6 +270,7 @@ export default function App() {
 
   return (
     <>
+      <AnimatedBackground theme={theme} />
       <Navbar
         theme={theme}
         currentPath={path}

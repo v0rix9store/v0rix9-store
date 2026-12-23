@@ -2,6 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Layers } from 'lucide-react';
 import { categoryPath } from '../config/site';
+import { tiltLeave, tiltMove } from '../hooks/useTilt';
 
 const TINT_THEMES = ['rose', 'sky', 'lavender', 'silver', 'mint', 'amber'];
 
@@ -140,8 +141,11 @@ export default function CategoryBento({ categories, products, onNavigate }) {
             return (
               <article
                 key={cat.id}
-                className={`ap-showcase-card v9-stagger-card tint-${tint}`}
+                className={`ap-showcase-card v9-stagger-card v9-tilt-card v9-category-card tint-${tint}`}
                 style={{ '--card-delay': `${(idx % 5) * 85}ms` }}
+                data-tilt-max="6"
+                onMouseMove={tiltMove}
+                onMouseLeave={tiltLeave}
                 onClick={() => onNavigate(cat.href)}
                 role="link"
                 tabIndex={0}
