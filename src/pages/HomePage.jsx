@@ -1,10 +1,11 @@
 // src/pages/HomePage.jsx
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Package, Shield, Zap } from 'lucide-react';
 import { categoryPath } from '../config/site';
 import Hero from '../components/Hero';
 import ProductShelf, { ProductCard } from '../components/ProductShelf';
 import CategoryBento from '../components/CategoryBento';
+import useScrollReveal from '../hooks/useScrollReveal';
 
 export default function HomePage({
   theme,
@@ -22,6 +23,8 @@ export default function HomePage({
   const [selectedCat, setSelectedCat] = useState('all');
   const [sortBy, setSortBy] = useState('newest');
   const [visibleCount, setVisibleCount] = useState(12);
+  const mainRef = useRef(null);
+  useScrollReveal(mainRef, [products.length, reviews.length, loading]);
 
   useEffect(() => {
     if (wishlistTrigger > 0) {
@@ -67,7 +70,7 @@ export default function HomePage({
   }, [products, tab, selectedCat, sortBy, wishlist]);
 
   return (
-    <main>
+    <main ref={mainRef} className="v9-home-3d">
       <Hero
         theme={theme}
         totalCount={products.length}
@@ -76,6 +79,30 @@ export default function HomePage({
         onExplore={() => document.getElementById('featured')?.scrollIntoView({ behavior: 'smooth' })}
         onOpenFree={() => document.getElementById('free-vault')?.scrollIntoView({ behavior: 'smooth' })}
       />
+
+      <div className="v9-marquee" aria-hidden="true">
+        <div className="v9-marquee-track">
+          {[0, 1].map((copy) => (
+            <span className="v9-marquee-chunk" key={copy}>
+              {[
+                'Instant Download',
+                'Free Vault',
+                'Creator Packs',
+                'Courses & Masterclasses',
+                'AI Tools & Prompts',
+                'Editing Assets',
+                'Templates & E-books',
+                'V0RIX9',
+              ].map((label) => (
+                <span className="v9-marquee-item" key={label}>
+                  {label}
+                  <i className="v9-marquee-dot" />
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
+      </div>
 
       {/* 1. Categories — Apple Image-1 Big Tinted Horizontal Showcase Cards */}
       <CategoryBento categories={categories} products={products} onNavigate={onNavigate} />
@@ -129,7 +156,7 @@ export default function HomePage({
       />
 
       {/* 5. Scalable Full Catalog */}
-      <section className="ap-section" id="explore">
+      <section className="ap-section v9-reveal" id="explore">
         <div className="container">
           <div className="ap-section-head">
             <h2 className="ap-two-tone">
@@ -242,7 +269,7 @@ export default function HomePage({
       </section>
 
       {/* 6. Trust Strip */}
-      <section className="ap-section">
+      <section className="ap-section v9-reveal">
         <div className="container">
           <div className="ap-section-head">
             <h2 className="ap-two-tone">
@@ -250,17 +277,17 @@ export default function HomePage({
             </h2>
           </div>
           <div className="trust-strip">
-            <article className="trust-card">
+            <article className="trust-card v9-reveal">
               <Zap size={20} color="var(--accent)" />
               <h3>Instant Access</h3>
               <p>Free assets open immediately. Paid items unlock verified Google Drive downloads after payment.</p>
             </article>
-            <article className="trust-card">
+            <article className="trust-card v9-reveal">
               <Shield size={20} color="var(--accent)" />
               <h3>Cashfree Verified</h3>
               <p>Encrypted UPI, card, and netbanking checkout powered by Cashfree with server-side verification.</p>
             </article>
-            <article className="trust-card">
+            <article className="trust-card v9-reveal">
               <Package size={20} color="var(--accent)" />
               <h3>Direct Support</h3>
               <p>Need help with a download or custom bundle? Reach us anytime on WhatsApp or Email.</p>
@@ -270,7 +297,7 @@ export default function HomePage({
       </section>
 
       {reviews.length > 0 && (
-        <section className="ap-section" id="reviews">
+        <section className="ap-section v9-reveal" id="reviews">
           <div className="container">
             <div className="ap-section-head">
               <h2 className="ap-two-tone">
@@ -279,8 +306,12 @@ export default function HomePage({
             </div>
 
             <div className="reviews-grid">
-              {reviews.slice(0, 6).map((rev) => (
-                <article key={rev.id} className="review-card">
+              {reviews.slice(0, 6).map((rev, idx) => (
+                <article
+                  key={rev.id}
+                  className="review-card v9-reveal"
+                  style={{ '--reveal-delay': `${(idx % 3) * 110}ms` }}
+                >
                   <div className="review-stars">
                     {'★'.repeat(Math.max(1, Math.min(5, Number(rev.rating) || 5)))}
                   </div>

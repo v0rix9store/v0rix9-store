@@ -2,6 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Eye, Heart } from 'lucide-react';
 import { formatINR, productPath } from '../config/site';
+import { tiltLeave, tiltMove } from '../hooks/useTilt';
 
 export function formatCleanTitle(raw = '') {
   return String(raw)
@@ -70,8 +71,11 @@ export function ProductCard({
     const tint = SHOWCASE_TINTS[tintIndex % SHOWCASE_TINTS.length];
     return (
       <article
-        className={`ap-showcase-card ap-showcase-product v9-stagger-card tint-${tint}`}
+        className={`ap-showcase-card ap-showcase-product v9-stagger-card v9-tilt-card tint-${tint}`}
         style={{ '--card-delay': cardDelay }}
+        data-tilt-max="7"
+        onMouseMove={tiltMove}
+        onMouseLeave={tiltLeave}
         onClick={() => onNavigate(href)}
         role="link"
         tabIndex={0}
@@ -140,8 +144,11 @@ export function ProductCard({
 
   return (
     <article
-      className="ap-gallery-card v9-stagger-card"
+      className="ap-gallery-card v9-stagger-card v9-tilt-card"
       style={{ '--card-delay': cardDelay }}
+      data-tilt-max="8"
+      onMouseMove={tiltMove}
+      onMouseLeave={tiltLeave}
       onClick={() => onNavigate(href)}
       role="link"
       tabIndex={0}
