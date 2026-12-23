@@ -2987,6 +2987,9 @@ main {
 .hero-3d .hero-full-logo {
   will-change: transform;
   transition: opacity 520ms var(--ease-apple);
+  /* Fade the artwork edges into the rings/glow (no square image edges) */
+  -webkit-mask-image: radial-gradient(ellipse 74% 74% at center, black 64%, transparent 98%);
+  mask-image: radial-gradient(ellipse 74% 74% at center, black 64%, transparent 98%);
 }
 
 /* Floating glass stat chips at different depths */
