@@ -15,6 +15,7 @@ export default function HomePage({
   wishlist,
   onToggleWishlist,
   onNavigate,
+  onQuickView,
   wishlistTrigger,
 }) {
   const [tab, setTab] = useState('all');

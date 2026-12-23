@@ -35,6 +35,38 @@ function RouteFallback() {
   );
 }
 
+// A render error on one page must not blank the whole store.
+class PageErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error) {
+    console.error(error);
+  }
+
+  render() {
+    if (!this.state.hasError) return this.props.children;
+    return (
+      <main className="page-wrap">
+        <div className="container">
+          <div className="empty-box" role="alert">
+            <h1>Something went wrong</h1>
+            <p>This page could not be displayed. Please try again.</p>
+            <button type="button" className="btn btn-primary" onClick={() => window.location.reload()}>
+              Reload page
+            </button>
+          </div>
+        </div>
+      </main>
+    );
+  }
+}
 export default function App() {
   const { theme, toggleTheme } = useTheme();
   const [path, setPath] = useState(() => window.location.pathname || '/');
@@ -259,6 +291,7 @@ export default function App() {
         </div>
       )}
 
+      <PageErrorBoundary key={path}>
       <Suspense fallback={<RouteFallback />}>
       {!isKnownRoute ? (
         <main className="page-wrap">
@@ -334,6 +367,7 @@ export default function App() {
         />
       )}
       </Suspense>
+      </PageErrorBoundary>
 
       <Footer onOpenFeedback={() => setFeedbackOpen(true)} onNotify={notify} />
 
