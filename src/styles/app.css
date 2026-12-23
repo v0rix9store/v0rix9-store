@@ -2781,3 +2781,109 @@ main {
     flex: 0 0 min(84vw, 330px);
   }
 }
+/* =========================================================
+   AUDIT FIXES — hero copy/CTAs, upsell, error banner, motion
+   ========================================================= */
+/* Emblem no longer owns the whole first screen: headline + CTAs sit below it. */
+.hero-stage-full {
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding-bottom: 84px;
+}
+.hero-logo-stack {
+  width: min(620px, 86vw);
+  height: min(430px, 50dvh);
+}
+.hero-copy {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4.4vw, 42px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin: 0 0 10px;
+  color: var(--text);
+}
+.hero-fullscreen.is-night .hero-headline { color: #f6f7fa; }
+.hero-subtext {
+  margin: 0 auto 20px;
+  max-width: 560px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.hero-fullscreen.is-night .hero-subtext { color: rgba(226, 230, 240, 0.78); }
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.load-error-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 4px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--accent-border, var(--border-strong));
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.pdp-upsell-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px;
+  border-radius: 20px;
+  border: 1px solid var(--accent-border, var(--border-strong));
+  background: var(--surface);
+}
+.pdp-upsell-copy h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  margin: 6px 0 4px;
+}
+.pdp-upsell-copy p {
+  margin: 0 0 8px;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  max-width: 420px;
+}
+.pdp-upsell-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.checkout-result {
+  display: grid;
+  gap: 12px;
+  margin-top: 6px;
+}
+.checkout-result h2 { margin: 0; }
+.checkout-result p { margin: 0; }
+
+/* Respect users who prefer reduced motion: the site is animation-heavy. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

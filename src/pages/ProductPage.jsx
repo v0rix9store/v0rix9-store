@@ -100,6 +100,19 @@ export default function ProductPage({
     return [...sameCat, ...others].slice(0, 8);
   }, [products, product]);
 
+  // For a free product, surface one related paid product (same category
+  // first, featured first) as an upsell. Price/name come from live data only.
+  const paidUpsell = useMemo(() => {
+    if (!product || Number(product.price || 0) > 0) return null;
+    const paid = products.filter((p) => p.id !== product.id && Number(p.price || 0) > 0);
+    const ranked = [...paid].sort((a, b) => {
+      const score = (p) =>
+        (p.category_id === product.category_id ? 2 : 0) + (p.is_featured ? 1 : 0);
+      return score(b) - score(a);
+    });
+    return ranked[0] || null;
+  }, [products, product]);
+
   if (loading) {
     return (
       <main className="page-wrap">
@@ -279,7 +292,7 @@ export default function ProductPage({
               )}
               {listedDate && (
                 <span className="pdp-meta-tag">
-                  <Clock size={13} /> Updated {listedDate}
+                  <Clock size={13} /> Listed {listedDate}
                 </span>
               )}
             </div>
@@ -357,6 +370,35 @@ export default function ProductPage({
               </div>
             </div>
 
+            {isFree && paidUpsell && (
+              <aside className="pdp-upsell-card" aria-label="Related paid product">
+                <div className="pdp-upsell-copy">
+                  <span className="eyebrow">WANT THE FULL VERSION?</span>
+                  <h3>{cleanTitle(paidUpsell.name)}</h3>
+                  {cleanShort(paidUpsell.short_description) && (
+                    <p>{cleanShort(paidUpsell.short_description)}</p>
+                  )}
+                  <strong>{formatINR(paidUpsell.price)}</strong>
+                </div>
+                <div className="pdp-upsell-actions">
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => onBuy(paidUpsell)}
+                  >
+                    Buy Now
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() => onNavigate(productPath(paidUpsell))}
+                  >
+                    View details
+                  </button>
+                </div>
+              </aside>
+            )}
+
             {/* 4-Tile Digital Delivery Specs */}
             <div className="pdp-spec-grid">
               <div className="pdp-spec-tile">
@@ -403,7 +445,7 @@ export default function ProductPage({
         <section className="pdp-reviews-section" id="pdp-reviews">
           <div className="ap-section-head">
             <h2 className="ap-two-tone">
-              Ratings &amp; Reviews. <span>Verified user experience.</span>
+              Ratings &amp; Reviews. <span>Customer experience.</span>
             </h2>
             <button type="button" className="btn btn-secondary" onClick={() => onReview(product)}>
               <Star size={15} /> Write a Review
@@ -415,11 +457,13 @@ export default function ProductPage({
               <div className="pdp-big-score">
                 <strong>{ratingSummary.count > 0 ? ratingSummary.avg.toFixed(1) : '—'}</strong>
                 <div>
-                  <div className="review-stars">
-                    {'★'.repeat(Math.round(ratingSummary.avg || 5))}
+                  <div className="review-stars" aria-hidden="true">
+                    {ratingSummary.count > 0
+                      ? '★'.repeat(Math.round(ratingSummary.avg))
+                      : '☆☆☆☆☆'}
                   </div>
                   <span className="muted" style={{ fontSize: 12 }}>
-                    {ratingSummary.count} {ratingSummary.count === 1 ? 'verified review' : 'verified reviews'}
+                    {ratingSummary.count} {ratingSummary.count === 1 ? 'customer review' : 'customer reviews'}
                   </span>
                 </div>
               </div>
@@ -448,7 +492,7 @@ export default function ProductPage({
                     <div className="review-stars">
                       {'★'.repeat(Math.max(1, Math.min(5, Number(rev.rating) || 5)))}
                     </div>
-                    <h3>{rev.title || 'Verified User'}</h3>
+                    <h3>{rev.title || 'Customer review'}</h3>
                     <p>{rev.review_text}</p>
                     <div className="review-author">{rev.customer_name}</div>
                   </article>

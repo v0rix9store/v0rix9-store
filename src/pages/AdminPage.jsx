@@ -182,9 +182,16 @@ export default function AdminPage({ theme, onToggleTheme, onNotify, onNavigate, 
   function exportCSV(filename, rows) {
     if (!rows.length) return onNotify('No records to export.');
     const keys = [...new Set(rows.flatMap((r) => Object.keys(r)))];
+    // Neutralise spreadsheet formula injection: customer-supplied fields
+    // (name/message) starting with =, +, -, @ must not execute in Excel/Sheets.
+    const cell = (v) => {
+      const text = String(v ?? '');
+      const safe = /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
+      return `"${safe.replace(/"/g, '""')}"`;
+    };
     const csv = [
       keys.join(','),
-      ...rows.map((r) => keys.map((k) => `"${String(r[k] ?? '').replace(/"/g, '""')}"`).join(',')),
+      ...rows.map((r) => keys.map((k) => cell(r[k])).join(',')),
     ].join('\r\n');
     const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -532,6 +539,7 @@ export default function AdminPage({ theme, onToggleTheme, onNotify, onNavigate, 
             onClick={async () => {
               await supabase.auth.signOut();
               setSession(null);
+              setData({ orders: [], reviews: [], views: [], products: [], categories: [], feedback: [] });
               onNavigate('/');
             }}
           >

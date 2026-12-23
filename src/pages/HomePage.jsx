@@ -72,7 +72,7 @@ export default function HomePage({
         totalCount={products.length}
         freeCount={freeProducts.length}
         categoryCount={categories.length}
-        onExplore={() => document.getElementById('explore')?.scrollIntoView({ behavior: 'smooth' })}
+        onExplore={() => document.getElementById('featured')?.scrollIntoView({ behavior: 'smooth' })}
         onOpenFree={() => document.getElementById('free-vault')?.scrollIntoView({ behavior: 'smooth' })}
       />
 
@@ -83,11 +83,12 @@ export default function HomePage({
       <ProductShelf
         id="featured"
         title="The latest"
-        subtitle="Take a look at what's trending now."
+        subtitle="Featured picks and the newest additions."
         items={featuredProducts}
         wishlist={wishlist}
         onToggleWishlist={onToggleWishlist}
         onNavigate={onNavigate}
+        onQuickView={onQuickView}
         variant="showcase"
         emptyText={loading ? 'Loading featured drops...' : 'No products available yet.'}
       />
@@ -103,6 +104,7 @@ export default function HomePage({
           onToggleWishlist={onToggleWishlist}
           onNavigate={onNavigate}
           viewAllHref={categoryPath(category)}
+          onQuickView={onQuickView}
           variant="gallery"
         />
       ))}
@@ -116,6 +118,7 @@ export default function HomePage({
         wishlist={wishlist}
         onToggleWishlist={onToggleWishlist}
         onNavigate={onNavigate}
+        onQuickView={onQuickView}
         variant="gallery"
         emptyText={
           loading
@@ -270,7 +273,7 @@ export default function HomePage({
           <div className="container">
             <div className="ap-section-head">
               <h2 className="ap-two-tone">
-                Community voices. <span>Verified user feedback.</span>
+                Community voices. <span>Customer feedback.</span>
               </h2>
             </div>
 
@@ -280,7 +283,7 @@ export default function HomePage({
                   <div className="review-stars">
                     {'★'.repeat(Math.max(1, Math.min(5, Number(rev.rating) || 5)))}
                   </div>
-                  <h3>{rev.title || 'Verified User'}</h3>
+                  <h3>{rev.title || 'Customer review'}</h3>
                   <p>{rev.review_text}</p>
                   <div className="review-author">{rev.customer_name}</div>
                 </article>

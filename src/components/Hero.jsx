@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { SITE } from '../config/site';
 
-export default function Hero({ theme = 'dark', onExplore }) {
+export default function Hero({ theme = 'dark', totalCount = 0, freeCount = 0, onExplore, onOpenFree }) {
   const isDay = theme === 'light';
   const nightLogo = SITE?.logoNight || SITE?.logo || '/v0rix9-logo1.png';
   const dayFallback = SITE?.logoDayFallback || '/v0rix9-logo.jpg';
@@ -91,19 +91,50 @@ export default function Hero({ theme = 'dark', onExplore }) {
         </svg>
 
         <div className="hero-logo-stack">
-          <img
-            src={nightLogo}
-            alt="V0RIX9 Night Emblem"
-            className={`hero-full-logo logo-night ${!isDay ? 'is-visible' : 'is-hidden'}`}
-          />
-          <img
-            src={daySrc}
-            alt="V0RIX9 Day Emblem"
-            onError={() => {
-              if (daySrc !== dayFallback) setDaySrc(dayFallback);
-            }}
-            className={`hero-full-logo logo-day ${isDay ? 'is-visible' : 'is-hidden'}`}
-          />
+          {/* Only the active theme's emblem is rendered, so shoppers do not
+              download both large logo images on first load. */}
+          {isDay ? (
+            <img
+              src={daySrc}
+              alt="V0RIX9 emblem"
+              width="1402"
+              height="1122"
+              fetchPriority="high"
+              onError={() => {
+                if (daySrc !== dayFallback) setDaySrc(dayFallback);
+              }}
+              className="hero-full-logo logo-day is-visible"
+            />
+          ) : (
+            <img
+              src={nightLogo}
+              alt="V0RIX9 emblem"
+              width="1402"
+              height="1122"
+              fetchPriority="high"
+              className="hero-full-logo logo-night is-visible"
+            />
+          )}
+        </div>
+
+        <div className="hero-copy">
+          <h1 className="hero-headline">
+            Digital tools, courses &amp; creator packs — ready to download.
+          </h1>
+          <p className="hero-subtext">
+            Curated free and paid resources for creators, students, and builders.
+            {totalCount > 0
+              ? ` Browse ${totalCount} products${freeCount > 0 ? `, including ${freeCount} free in the Free Vault` : ''}.`
+              : ''}
+          </p>
+          <div className="hero-cta-row">
+            <button type="button" className="btn btn-primary btn-lg" onClick={onExplore}>
+              Shop featured products
+            </button>
+            <button type="button" className="btn btn-free btn-lg" onClick={onOpenFree}>
+              Open the Free Vault
+            </button>
+          </div>
         </div>
       </div>
 

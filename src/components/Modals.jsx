@@ -1,9 +1,20 @@
 // src/components/Modals.jsx
-import React, { useState } from 'react';
-import { ArrowUpRight, Shield, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowUpRight, Download, Shield, X } from 'lucide-react';
 import { formatINR } from '../config/site';
 import { processPaidCheckout } from '../services/payments';
 import { submitFeedbackRequest, submitProductReview } from '../services/supabase';
+
+function useEscapeToClose(active, onClose) {
+  useEffect(() => {
+    if (!active) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [active, onClose]);
+}
 
 export function CheckoutModal({ product, onClose, onNotify, onSuccess }) {
   const [form, setForm] = useState({
@@ -14,10 +25,23 @@ export function CheckoutModal({ product, onClose, onNotify, onSuccess }) {
     customer_message: '',
   });
   const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState(null);
+
+  useEscapeToClose(Boolean(product) && !busy, onClose);
+
+  useEffect(() => {
+    setResult(null);
+  }, [product?.id]);
 
   if (!product) return null;
 
   const total = Number(product.price || 0) * Number(form.quantity || 1);
+  const downloadUrl =
+    result?.paid &&
+    result.download_url &&
+    /^https:\/\/drive\.google\.com\//.test(result.download_url)
+      ? result.download_url
+      : '';
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -32,15 +56,10 @@ export function CheckoutModal({ product, onClose, onNotify, onSuccess }) {
         customerMessage: form.customer_message,
       });
 
-      onClose();
-      if (verified.paid && verified.download_url && /^https:\/\/drive\.google\.com\//.test(verified.download_url)) {
-        onNotify('Payment verified! Opening your download link...');
-        window.location.assign(verified.download_url);
-      } else if (verified.paid) {
-        onNotify(`Payment confirmed (${verified.order_number || 'Paid'}). Contact support for delivery.`);
-      } else {
-        onNotify(`Payment status: ${verified.status || 'pending'}.`);
-      }
+      // Keep the modal open with the result on screen: auto-redirecting away
+      // (or a 3-second toast) can make a paying customer lose their download
+      // link and order reference.
+      setResult(verified);
       if (onSuccess) onSuccess();
     } catch (err) {
       onNotify(err?.message || 'Checkout failed. Please try again.');
@@ -50,12 +69,60 @@ export function CheckoutModal({ product, onClose, onNotify, onSuccess }) {
   }
 
   return (
-    <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-box" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
-        <button type="button" className="modal-close" onClick={onClose} aria-label="Close">
+    <div className="modal-backdrop" onClick={() => !busy && onClose()}>
+      <div
+        className="modal-box"
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label={result ? 'Payment result' : 'Complete purchase'}
+      >
+        <button
+          type="button"
+          className="modal-close"
+          onClick={onClose}
+          disabled={busy}
+          aria-label="Close"
+        >
           <X size={18} />
         </button>
 
+        {result ? (
+          <div className="checkout-result">
+            <div className="eyebrow">{result.paid ? 'PAYMENT CONFIRMED' : 'PAYMENT STATUS'}</div>
+            <h2>{result.paid ? 'Thank you! Your download is ready.' : `Status: ${result.status || 'pending'}`}</h2>
+            {result.order_number && (
+              <p className="muted">Order reference: <strong>{result.order_number}</strong></p>
+            )}
+            {result.paid && downloadUrl ? (
+              <>
+                <p className="muted">Save this link — it is also your proof of delivery for support.</p>
+                <a
+                  href={downloadUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary btn-full"
+                >
+                  <Download size={16} /> Open your download
+                </a>
+              </>
+            ) : result.paid ? (
+              <p className="muted">
+                Payment is confirmed, but the download link was not returned here.
+                Please contact support with your order reference and we will deliver it.
+              </p>
+            ) : (
+              <p className="muted">
+                If money was deducted, wait a few minutes and contact support with
+                your order reference before paying again.
+              </p>
+            )}
+            <button type="button" className="btn btn-secondary btn-full" onClick={onClose}>
+              Continue browsing
+            </button>
+          </div>
+        ) : (
+          <>
         <div className="eyebrow">SECURE CASHFREE CHECKOUT</div>
         <h2>Complete Purchase</h2>
         <p className="muted">
@@ -136,6 +203,8 @@ export function CheckoutModal({ product, onClose, onNotify, onSuccess }) {
             <Shield size={14} /> Instant Google Drive download unlocks after verified payment.
           </small>
         </form>
+          </>
+        )}
       </div>
     </div>
   );
@@ -144,6 +213,8 @@ export function CheckoutModal({ product, onClose, onNotify, onSuccess }) {
 export function ReviewModal({ product, onClose, onNotify }) {
   const [form, setForm] = useState({ customer_name: '', rating: 5, title: '', review_text: '' });
   const [busy, setBusy] = useState(false);
+
+  useEscapeToClose(Boolean(product) && !busy, onClose);
 
   if (!product) return null;
 
@@ -163,8 +234,8 @@ export function ReviewModal({ product, onClose, onNotify }) {
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-box" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
-        <button type="button" className="modal-close" onClick={onClose} aria-label="Close">
+      <div className="modal-box" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Write a review">
+        <button type="button" className="modal-close" onClick={onClose} disabled={busy} aria-label="Close">
           <X size={18} />
         </button>
         <div className="eyebrow">COMMUNITY REVIEW</div>
@@ -177,6 +248,8 @@ export function ReviewModal({ product, onClose, onNotify }) {
               <input
                 required
                 minLength={2}
+                maxLength={80}
+                autoComplete="name"
                 value={form.customer_name}
                 onChange={(e) => setForm({ ...form, customer_name: e.target.value })}
               />
@@ -200,6 +273,7 @@ export function ReviewModal({ product, onClose, onNotify }) {
             Headline
             <input
               value={form.title}
+              maxLength={120}
               placeholder="Short summary..."
               onChange={(e) => setForm({ ...form, title: e.target.value })}
             />
@@ -210,6 +284,7 @@ export function ReviewModal({ product, onClose, onNotify }) {
             <textarea
               required
               minLength={5}
+              maxLength={2000}
               rows={4}
               value={form.review_text}
               onChange={(e) => setForm({ ...form, review_text: e.target.value })}
@@ -235,6 +310,8 @@ export function FeedbackModal({ open, onClose, onNotify }) {
   });
   const [busy, setBusy] = useState(false);
 
+  useEscapeToClose(open && !busy, onClose);
+
   if (!open) return null;
 
   async function handleSubmit(e) {
@@ -259,8 +336,8 @@ export function FeedbackModal({ open, onClose, onNotify }) {
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-box" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
-        <button type="button" className="modal-close" onClick={onClose} aria-label="Close">
+      <div className="modal-box" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Feedback and requests">
+        <button type="button" className="modal-close" onClick={onClose} disabled={busy} aria-label="Close">
           <X size={18} />
         </button>
         <div className="eyebrow">DIRECT UPLINK</div>
