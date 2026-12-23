@@ -3367,3 +3367,272 @@ html[data-theme="dark"] .ap-two-tone {
   .hero-cta-row .hero-btn:hover { transform: none; }
 }
 .header-brand span { -webkit-text-fill-color: var(--accent); }
+
+/* =========================================================
+   SITE-WIDE ANIMATED BACKGROUND + PROFESSIONAL POLISH
+   Fixed aurora/dot-grid/starfield behind every storefront
+   page (not admin). Decorative only: pointer-events none,
+   z-index -1 so navbar/modals/toasts always overlay it.
+   Payment/checkout code untouched.
+   ========================================================= */
+
+.v9-bg {
+  --v9-bg-shift: 0px;
+  --v9-bg-shift-y: 0px;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% -10%, #14060c 0%, transparent 55%),
+    linear-gradient(180deg, #070508 0%, #050507 42%, #08050a 100%);
+  transition: background 520ms var(--ease-apple);
+}
+html[data-theme="light"] .v9-bg {
+  background:
+    radial-gradient(120% 90% at 50% -10%, #fdf0f3 0%, transparent 55%),
+    linear-gradient(180deg, #f7f7fa 0%, #f4f5f7 45%, #f1f0f6 100%);
+}
+
+/* Drifting aurora orbs (scroll parallax via --v9-bg-shift vars) */
+.v9-bg-orbs {
+  position: absolute;
+  inset: -12%;
+  transform: translate3d(var(--v9-bg-shift), var(--v9-bg-shift-y), 0);
+  will-change: transform;
+}
+.v9-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px) saturate(135%);
+  will-change: transform, opacity;
+}
+.v9-orb-rose {
+  width: 56vmax;
+  height: 56vmax;
+  left: -16vmax;
+  top: -22vmax;
+  background: radial-gradient(circle, rgba(225, 29, 72, 0.34) 0%, rgba(159, 18, 57, 0.14) 46%, transparent 70%);
+  animation: v9OrbDriftA 30s ease-in-out infinite alternate;
+}
+.v9-orb-violet {
+  width: 48vmax;
+  height: 48vmax;
+  right: -18vmax;
+  top: 6vmax;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.26) 0%, rgba(76, 29, 149, 0.1) 48%, transparent 70%);
+  animation: v9OrbDriftB 36s ease-in-out infinite alternate;
+}
+.v9-orb-ember {
+  width: 44vmax;
+  height: 44vmax;
+  left: 22vmax;
+  bottom: -26vmax;
+  background: radial-gradient(circle, rgba(244, 63, 94, 0.22) 0%, rgba(190, 24, 60, 0.08) 48%, transparent 70%);
+  animation: v9OrbDriftC 34s ease-in-out infinite alternate;
+}
+.v9-orb-silver {
+  width: 36vmax;
+  height: 36vmax;
+  right: 8vmax;
+  bottom: -14vmax;
+  background: radial-gradient(circle, rgba(148, 163, 196, 0.13) 0%, transparent 68%);
+  animation: v9OrbDriftB 42s ease-in-out infinite alternate-reverse;
+}
+html[data-theme="light"] .v9-orb-rose {
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.3) 0%, rgba(225, 29, 72, 0.1) 48%, transparent 70%);
+}
+html[data-theme="light"] .v9-orb-violet {
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.3) 0%, rgba(124, 58, 237, 0.1) 48%, transparent 70%);
+}
+html[data-theme="light"] .v9-orb-ember {
+  background: radial-gradient(circle, rgba(251, 146, 60, 0.2) 0%, rgba(244, 63, 94, 0.07) 48%, transparent 70%);
+}
+html[data-theme="light"] .v9-orb-silver {
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.24) 0%, transparent 68%);
+}
+
+@keyframes v9OrbDriftA {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.9; }
+  50% { transform: translate3d(7vmax, 5vmax, 0) scale(1.14); opacity: 1; }
+  100% { transform: translate3d(2vmax, 11vmax, 0) scale(1.05); opacity: 0.82; }
+}
+@keyframes v9OrbDriftB {
+  0% { transform: translate3d(0, 0, 0) scale(1.06); opacity: 0.85; }
+  50% { transform: translate3d(-6vmax, 8vmax, 0) scale(0.96); opacity: 1; }
+  100% { transform: translate3d(-11vmax, 2vmax, 0) scale(1.12); opacity: 0.78; }
+}
+@keyframes v9OrbDriftC {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.8; }
+  50% { transform: translate3d(9vmax, -6vmax, 0) scale(1.16); opacity: 0.98; }
+  100% { transform: translate3d(-4vmax, -11vmax, 0) scale(1.04); opacity: 0.86; }
+}
+
+/* Fine dot grid, softly masked toward the edges */
+.v9-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1.5px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 95% 78% at 50% 42%, #000 24%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 95% 78% at 50% 42%, #000 24%, transparent 100%);
+  animation: v9GridBreathe 9s ease-in-out infinite alternate;
+}
+html[data-theme="light"] .v9-bg-grid {
+  background-image: radial-gradient(circle, rgba(15, 17, 23, 0.07) 1px, transparent 1.5px);
+}
+@keyframes v9GridBreathe {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+.v9-bg-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Film grain for a premium, non-flat finish */
+.v9-bg-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html[data-theme="light"] .v9-bg-grain { opacity: 0.025; }
+
+.v9-bg-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 105% 90% at 50% 42%, transparent 56%, rgba(0, 0, 0, 0.52) 100%);
+}
+html[data-theme="light"] .v9-bg-vignette {
+  background: radial-gradient(ellipse 105% 90% at 50% 42%, transparent 62%, rgba(15, 17, 23, 0.07) 100%);
+}
+
+/* ---------- Let the background show through ---------- */
+/* Sections/pages are already transparent; card surfaces become
+   glass so the aurora glows through while text stays readable.
+   Modal/checkout surfaces intentionally stay opaque. */
+.ap-gallery-card,
+.trust-card,
+.review-card,
+.empty-box,
+.mode-tabs,
+.catalog-search-box,
+.catalog-sort-select,
+.filter-chip,
+.pdp-action-card,
+.pdp-desc-card,
+.pdp-rating-box,
+.pdp-spec-tile,
+.pdp-upsell-card,
+.detail-media,
+.pdp-media-frame,
+.btn-secondary,
+.load-error-banner {
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+.catalog-hero {
+  background: var(--surface);
+  background:
+    linear-gradient(120deg, rgba(225, 29, 72, 0.1), transparent 46%, rgba(124, 58, 237, 0.08)),
+    color-mix(in srgb, var(--surface) 74%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+.catalog-hero.is-free-vault {
+  background:
+    linear-gradient(120deg, rgba(16, 185, 129, 0.12), transparent 50%),
+    color-mix(in srgb, var(--surface) 74%, transparent);
+}
+.site-footer {
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+}
+.v9-marquee {
+  background:
+    linear-gradient(90deg, rgba(225, 29, 72, 0.16), transparent 22%, transparent 78%, rgba(225, 29, 72, 0.16)),
+    color-mix(in srgb, var(--bg-subtle) 72%, transparent);
+  backdrop-filter: blur(10px) saturate(135%);
+  -webkit-backdrop-filter: blur(10px) saturate(135%);
+}
+.search-overlay {
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+}
+
+/* Hero harmonizes with the global layer instead of sitting on
+   flat black: mostly-opaque tint keeps the emblem screen-blend
+   deep while the aurora faintly glows through at the edges. */
+.hero-fullscreen.is-night {
+  background: radial-gradient(ellipse 92% 84% at 50% 48%, rgba(0, 0, 0, 0.9) 0%, rgba(4, 2, 5, 0.78) 68%, rgba(6, 3, 8, 0.66) 100%);
+}
+.hero-fullscreen.is-day {
+  background: radial-gradient(ellipse 90% 80% at 50% 48%, rgba(255, 255, 255, 0.92) 0%, rgba(245, 245, 247, 0.82) 68%, rgba(236, 238, 243, 0.7) 100%);
+}
+
+/* ---------- Professional polish ---------- */
+/* Consistent section rhythm + glow divider between sections */
+.ap-section { padding: clamp(36px, 4.8vw, 60px) 0; position: relative; }
+.ap-section + .ap-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(880px, 86vw);
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 45, 85, 0.34), rgba(255, 255, 255, 0.14), rgba(255, 45, 85, 0.34), transparent);
+}
+html[data-theme="light"] .ap-section + .ap-section::before {
+  background: linear-gradient(90deg, transparent, rgba(200, 16, 46, 0.26), rgba(15, 17, 23, 0.1), rgba(200, 16, 46, 0.26), transparent);
+}
+.page-wrap { padding: clamp(28px, 4vw, 44px) 0 72px; }
+
+/* Typography hierarchy refinements */
+.ap-two-tone { letter-spacing: -0.032em; font-weight: 700; }
+.eyebrow { letter-spacing: 0.2em; }
+body { text-rendering: optimizeLegibility; }
+
+/* Brand selection + refined scrollbar */
+::selection { background: rgba(225, 29, 72, 0.82); color: #ffffff; }
+html { scrollbar-width: thin; scrollbar-color: rgba(225, 29, 72, 0.55) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(225, 29, 72, 0.65), rgba(124, 58, 237, 0.55));
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(244, 63, 94, 0.85), rgba(124, 58, 237, 0.75));
+  background-clip: padding-box;
+}
+
+/* Anchor jumps land clear of the sticky header */
+[id] { scroll-margin-top: 84px; }
+
+/* ---------- Background safeguards ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .v9-orb,
+  .v9-bg-grid {
+    animation: none !important;
+  }
+  .v9-bg-orbs { transform: none; }
+}
+@media (max-width: 640px) {
+  .v9-orb { filter: blur(52px) saturate(130%); }
+  .v9-bg-grid { background-size: 24px 24px; }
+}
