@@ -3636,3 +3636,84 @@ html { scrollbar-width: thin; scrollbar-color: rgba(225, 29, 72, 0.55) transpare
   .v9-orb { filter: blur(52px) saturate(130%); }
   .v9-bg-grid { background-size: 24px 24px; }
 }
+
+/* =========================================================
+   MOBILE PAGE-HEIGHT FIX
+   Phone page was far taller than desktop: the catalog grid
+   collapsed to ONE column of full-width cards (12 x ~510px),
+   the hero content exceeded one viewport, and every section
+   stacked with desktop spacing — so scrolling went on long
+   after the content felt finished. Mobile-only compaction
+   below; desktop layout is untouched. Payment code untouched.
+   ========================================================= */
+
+/* AdSense Auto Ads can reserve a tall blank slot (often after
+   the footer on mobile) when no ad fills. Collapse only
+   unfilled slots; filled ads are unaffected. */
+ins.adsbygoogle[data-ad-status="unfilled"] {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+  /* Bottom padding matches the fixed bottom nav exactly,
+     so there is no extra blank scroll after the footer. */
+  body { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
+
+  /* Hero fits one phone screen: emblem + copy + CTAs.
+     svh avoids height jumps as the mobile URL bar shows/hides. */
+  .hero-fullscreen,
+  .hero-stage-full {
+    min-height: calc(100dvh - 58px);
+    min-height: calc(100svh - 58px);
+  }
+  .hero-stage-full { padding: 16px 16px 64px; }
+  .hero-logo-stack {
+    width: min(420px, 88vw);
+    height: min(360px, 42svh);
+  }
+  .hero-kinetic-ring {
+    width: min(92vw, 54svh);
+    height: min(92vw, 54svh);
+  }
+  .hero-subtext { font-size: 14px; margin-bottom: 16px; }
+
+  /* Tighter section rhythm on phones */
+  .ap-section { padding: 26px 0; }
+  .ap-section-head { margin-bottom: 16px; }
+  .ap-carousel-track { padding-top: 10px; padding-bottom: 18px; }
+  .ap-showcase-product { height: 392px !important; }
+  .ap-carousel-track .ap-showcase-card { height: 392px; }
+  .ap-carousel-track .ap-gallery-card { flex-basis: min(72vw, 280px); }
+  .trust-card,
+  .review-card { padding: 18px; }
+  .page-wrap { padding-bottom: 40px; }
+
+  /* Catalog grids (home All Assets, explore, category):
+     two compact columns instead of one giant column. */
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .product-grid .ap-gallery-card {
+    padding: 12px 12px 14px;
+    border-radius: 16px;
+  }
+  .product-grid .ap-gallery-stage {
+    margin-bottom: 10px;
+    border-radius: 12px;
+  }
+  .product-grid .ap-gallery-title { font-size: 14px; }
+  .product-grid .ap-gallery-desc { font-size: 12px; }
+  .product-grid .ap-gallery-foot { padding-top: 10px; }
+  .product-grid .ap-gallery-price { font-size: 14.5px; }
+  .product-grid .ap-gallery-arrow { width: 30px; height: 30px; }
+
+  /* Footer stacks on mobile; keep it compact */
+  .site-footer { margin-top: 36px; padding: 36px 0 20px; }
+  .footer-grid { gap: 28px; padding-bottom: 26px; }
+}
+
+@media (max-width: 380px) {
+  .product-grid { gap: 10px; }
+  .product-grid .ap-gallery-desc { display: none; }
+}
