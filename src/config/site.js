@@ -8,7 +8,7 @@ export const SITE = {
   logo: '/v0rix9-logo1.png',
   logoNight: '/v0rix9-logo1.png',
   logoDay: '/v0rix9-logo.png',
-  logoDayFallback: '/v0rix9-logo.jpg',
+  logoDayFallback: '/v0rix9-icon.svg', // must exist in public/ (previous .jpg fallback 404'd)
   email: 'v0rix9.store@gmail.com',
   whatsappNumber: '+91 86070 05647',
   whatsappUrl: 'https://wa.me/918607005647',

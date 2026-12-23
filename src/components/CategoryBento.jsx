@@ -146,6 +146,7 @@ export default function CategoryBento({ categories, products, onNavigate }) {
                 role="link"
                 tabIndex={0}
                 onKeyDown={(e) => {
+                  if (e.target !== e.currentTarget) return;
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
                     onNavigate(cat.href);

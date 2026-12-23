@@ -1,0 +1,13 @@
+# Safe response headers for Cloudflare static assets.
+# A full Content-Security-Policy is deliberately NOT set here yet: AdSense,
+# the Cashfree checkout SDK, Supabase, and Google Drive downloads each need
+# allow-listing and testing first (see audit report).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Vite emits content-hashed filenames under /assets, so they can be cached hard.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

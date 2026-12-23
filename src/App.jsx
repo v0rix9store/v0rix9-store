@@ -1,5 +1,5 @@
 // src/App.jsx
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { SITE, slugify } from './config/site';
 import { useTheme } from './hooks/useTheme';
 import { fetchStorefrontData, isSupabaseConfigured } from './services/supabase';
@@ -8,11 +8,65 @@ import Footer from './components/Footer';
 import { CheckoutModal, FeedbackModal, ReviewModal } from './components/Modals';
 import { QuickViewModal, WishlistDrawer } from './components/StoreOverlays';
 import HomePage from './pages/HomePage';
-import ExplorePage from './pages/ExplorePage';
-import CategoryPage from './pages/CategoryPage';
-import ProductPage from './pages/ProductPage';
-import AdminPage from './pages/AdminPage';
 
+// Route-level code splitting: shoppers should not download the admin console
+// (or other routes) in the initial bundle.
+const ExplorePage = lazy(() => import('./pages/ExplorePage'));
+const CategoryPage = lazy(() => import('./pages/CategoryPage'));
+const ProductPage = lazy(() => import('./pages/ProductPage'));
+const AdminPage = lazy(() => import('./pages/AdminPage'));
+
+function readStoredList(key) {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function RouteFallback() {
+  return (
+    <main className="page-wrap">
+      <div className="container">
+        <div className="empty-box" role="status">Loading…</div>
+      </div>
+    </main>
+  );
+}
+
+// A render error on one page must not blank the whole store.
+class PageErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error) {
+    console.error(error);
+  }
+
+  render() {
+    if (!this.state.hasError) return this.props.children;
+    return (
+      <main className="page-wrap">
+        <div className="container">
+          <div className="empty-box" role="alert">
+            <h1>Something went wrong</h1>
+            <p>This page could not be displayed. Please try again.</p>
+            <button type="button" className="btn btn-primary" onClick={() => window.location.reload()}>
+              Reload page
+            </button>
+          </div>
+        </div>
+      </main>
+    );
+  }
+}
 export default function App() {
   const { theme, toggleTheme } = useTheme();
   const [path, setPath] = useState(() => window.location.pathname || '/');
@@ -20,22 +74,10 @@ export default function App() {
   const [categories, setCategories] = useState([]);
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
-  const [wishlist, setWishlist] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem('v0rix9-wishlist') || '[]');
-    } catch {
-      return [];
-    }
-  });
-
-  const [recentlyViewed, setRecentlyViewed] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem('v0rix9-recent') || '[]');
-    } catch {
-      return [];
-    }
-  });
+  const [wishlist, setWishlist] = useState(() => readStoredList('v0rix9-wishlist'));
+  const [recentlyViewed, setRecentlyViewed] = useState(() => readStoredList('v0rix9-recent'));
 
   const [wishlistDrawerOpen, setWishlistDrawerOpen] = useState(false);
   const [quickViewProduct, setQuickViewProduct] = useState(null);
@@ -53,7 +95,7 @@ export default function App() {
   const loadStore = useCallback(async () => {
     if (!isSupabaseConfigured) {
       setLoading(false);
-      notify('Add .env file in root folder to connect Supabase.');
+      setLoadError(true);
       return;
     }
     setLoading(true);
@@ -62,13 +104,14 @@ export default function App() {
       setProducts(res.products);
       setCategories(res.categories);
       setReviews(res.reviews);
+      setLoadError(false);
     } catch (err) {
       console.error(err);
-      notify('Could not load store data. Check .env and internet connection.');
+      setLoadError(true);
     } finally {
       setLoading(false);
     }
-  }, [notify]);
+  }, []);
 
   useEffect(() => {
     loadStore();
@@ -131,7 +174,13 @@ export default function App() {
 
   const parts = path.split('/').filter(Boolean);
   const routeType = parts[0] || '';
-  const routeSlug = decodeURIComponent(parts[1] || '').toLowerCase();
+  let routeSlug = '';
+  try {
+    routeSlug = decodeURIComponent(parts[1] || '').toLowerCase();
+  } catch {
+    routeSlug = String(parts[1] || '').toLowerCase();
+  }
+  const isKnownRoute = ['', 'explore', 'free', 'category', 'product', 'control-panel'].includes(routeType);
 
   const currentCategory = useMemo(() => {
     if (routeType !== 'category') return null;
@@ -178,14 +227,33 @@ export default function App() {
       document.title = `${currentProduct.name} · ${SITE.brand}`;
     } else if (currentCategory) {
       document.title = `${currentCategory.name} · ${SITE.brand}`;
+    } else if (!isKnownRoute) {
+      document.title = `Page not found · ${SITE.brand}`;
     } else {
       document.title = `${SITE.brand} — ${SITE.tagline}`;
     }
-  }, [path, routeType, currentProduct, currentCategory]);
+
+    const description = document.querySelector('meta[name="description"]');
+    if (description) {
+      const productDesc = currentProduct
+        ? String(currentProduct.short_description || currentProduct.description || '')
+            .replace(/\[FREE_LINK\]:\s*\S+/i, '')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .slice(0, 155)
+        : '';
+      description.setAttribute('content', productDesc || SITE.description);
+    }
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.setAttribute('href', `${SITE.url}${path === '/' ? '/' : path}`);
+    }
+  }, [path, routeType, currentProduct, currentCategory, isKnownRoute]);
 
   if (path === '/control-panel') {
     return (
       <>
+        <Suspense fallback={<RouteFallback />}>
         <AdminPage
           theme={theme}
           onToggleTheme={toggleTheme}
@@ -193,7 +261,8 @@ export default function App() {
           onNavigate={navigate}
           onRefreshStore={loadStore}
         />
-        {toast && <div className="toast">{toast}</div>}
+        </Suspense>
+        {toast && <div className="toast" role="status" aria-live="polite">{toast}</div>}
       </>
     );
   }
@@ -211,7 +280,32 @@ export default function App() {
         onOpenWishlist={() => setWishlistDrawerOpen(true)}
       />
 
-      {routeType === 'explore' ? (
+      {loadError && !loading && (
+        <div className="container">
+          <div className="load-error-banner" role="alert">
+            <span>We could not load the store right now. Please check your connection and try again.</span>
+            <button type="button" className="btn btn-secondary" onClick={loadStore}>
+              Retry
+            </button>
+          </div>
+        </div>
+      )}
+
+      <PageErrorBoundary key={path}>
+      <Suspense fallback={<RouteFallback />}>
+      {!isKnownRoute ? (
+        <main className="page-wrap">
+          <div className="container">
+            <div className="empty-box">
+              <h1>Page not found</h1>
+              <p>The page you are looking for does not exist or may have moved.</p>
+              <button type="button" className="btn btn-primary" onClick={() => navigate('/explore')}>
+                Browse the store
+              </button>
+            </div>
+          </div>
+        </main>
+      ) : routeType === 'explore' ? (
         <ExplorePage
           mode="explore"
           products={products}
@@ -272,6 +366,8 @@ export default function App() {
           onQuickView={openQuickView}
         />
       )}
+      </Suspense>
+      </PageErrorBoundary>
 
       <Footer onOpenFeedback={() => setFeedbackOpen(true)} onNotify={notify} />
 
@@ -316,7 +412,7 @@ export default function App() {
         onNotify={notify}
       />
 
-      {toast && <div className="toast">{toast}</div>}
+      {toast && <div className="toast" role="status" aria-live="polite">{toast}</div>}
     </>
   );
 }

@@ -192,12 +192,14 @@ export async function generateProductWithAI({ rawInput, categories = [], isFree 
       const sysPrompt = `You are the V0RIX9 digital store product copywriter. Given raw input "${promptText}" (isFree: ${isFree}), return ONLY valid JSON with keys: name (clean crisp title without underscores or typos), short_description (max 110 chars, punchy, no prefix like "Short Description:"), description (3-5 crisp lines with bullet points), product_type (2 words max), category_id (best matching id from [${catNames}] or ""), price (string number in INR, "0" if isFree).`;
 
       const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
-          settings.geminiKey.trim()
-        )}`,
+        'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
         {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            // Header, not a ?key= query param, so the key stays out of URLs/logs.
+            'x-goog-api-key': settings.geminiKey.trim(),
+          },
           body: JSON.stringify({
             contents: [{ parts: [{ text: sysPrompt }] }],
             generationConfig: { responseMimeType: 'application/json' },

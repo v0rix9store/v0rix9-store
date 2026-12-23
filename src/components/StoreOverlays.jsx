@@ -309,7 +309,7 @@ export function QuickViewModal({
 
             <div className="qv-trust">
               <span>
-                <Check size={14} /> Verified digital item
+                <Check size={14} /> Digital download
               </span>
               <span>
                 <Shield size={14} /> {isFree ? 'No payment required' : 'Cashfree secure checkout'}

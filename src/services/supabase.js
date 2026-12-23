@@ -149,7 +149,10 @@ export async function fetchAdminDashboardData() {
 
 export async function uploadImageToBucket(file, folder = '') {
   const db = requireDb();
-  if (!file.type.startsWith('image/')) throw new Error('Choose a valid image file.');
+  // No SVG: it can carry script and become stored XSS when served inline.
+  if (!file.type.startsWith('image/') || file.type === 'image/svg+xml') {
+    throw new Error('Choose a valid image file (PNG, JPG, or WEBP).');
+  }
   if (file.size > 5 * 1024 * 1024) throw new Error('Image must be 5 MB or smaller.');
 
   const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
