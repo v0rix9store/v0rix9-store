@@ -60,6 +60,12 @@ async function run() {
     { loc: `${SITE_URL}/privacy-policy.html`, priority: '0.4', changefreq: 'yearly', lastmod: today },
     { loc: `${SITE_URL}/terms.html`, priority: '0.4', changefreq: 'yearly', lastmod: today },
     { loc: `${SITE_URL}/refund-cancellation.html`, priority: '0.4', changefreq: 'yearly', lastmod: today },
+    { loc: `${SITE_URL}/guides.html`, priority: '0.7', changefreq: 'monthly', lastmod: today },
+    { loc: `${SITE_URL}/guides/viral-hindi-reels-hooks.html`, priority: '0.7', changefreq: 'monthly', lastmod: today },
+    { loc: `${SITE_URL}/guides/ai-prompts-for-reels.html`, priority: '0.7', changefreq: 'monthly', lastmod: today },
+    { loc: `${SITE_URL}/guides/grow-new-instagram-account-india.html`, priority: '0.7', changefreq: 'monthly', lastmod: today },
+    { loc: `${SITE_URL}/guides/free-vs-paid-digital-products.html`, priority: '0.7', changefreq: 'monthly', lastmod: today },
+    { loc: `${SITE_URL}/guides/mobile-video-editing-basics.html`, priority: '0.7', changefreq: 'monthly', lastmod: today },
   ];
 
   if (supabaseUrl && supabaseKey) {
