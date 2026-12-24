@@ -54,6 +54,7 @@ export default function Footer({ onOpenFeedback, onNotify }) {
             <h4>Quick Links</h4>
             <div className="footer-links-list">
               <a href="/about.html">About {SITE.brand}</a>
+              <a href="/guides.html">Creator Guides</a>
               <a href="/privacy-policy.html">Privacy Policy</a>
               <a href="/terms.html">Terms &amp; Conditions</a>
               <a href="/refund-cancellation.html">Refund &amp; Cancellation</a>
