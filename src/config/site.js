@@ -14,6 +14,8 @@ export const SITE = {
   whatsappUrl: 'https://wa.me/918607005647',
   instagramHandle: '@v0rix9.store',
   instagramUrl: 'https://www.instagram.com/v0rix9.store/',
+  personalInstagramHandle: '@ig_vermaa',
+  personalInstagramUrl: 'https://www.instagram.com/ig_vermaa/',
   telegramUrl: 'https://t.me/v0rix9',
   youtubeUrl: 'https://youtube.com/@v0rix9_2.0',
   paymentWorkerBase: 'https://v0rix9-payments.v0rix9-store.workers.dev',
