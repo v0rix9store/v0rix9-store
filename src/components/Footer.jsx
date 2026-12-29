@@ -91,6 +91,9 @@ export default function Footer({ onOpenFeedback, onNotify }) {
               <a href={SITE.whatsappUrl} target="_blank" rel="noreferrer">
                 <MessageCircle size={14} /> {SITE.whatsappNumber}
               </a>
+              <a href={SITE.personalInstagramUrl} target="_blank" rel="noreferrer">
+                <Instagram size={14} /> {SITE.personalInstagramHandle}
+              </a>
             </div>
           </div>
         </div>
