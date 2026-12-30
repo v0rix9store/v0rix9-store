@@ -68,6 +68,20 @@ async function run() {
     { loc: `${SITE_URL}/guides/mobile-video-editing-basics.html`, priority: '0.7', changefreq: 'monthly', lastmod: today },
   ];
 
+  // Auto-add every guide page in public/guides so new guides reach the sitemap.
+  try {
+    const guidesDir = path.join(ROOT, 'public', 'guides');
+    for (const file of fs.readdirSync(guidesDir).sort()) {
+      if (!file.endsWith('.html')) continue;
+      const loc = `${SITE_URL}/guides/${file}`;
+      if (!entries.some((e) => e.loc === loc)) {
+        entries.push({ loc, priority: '0.7', changefreq: 'monthly', lastmod: today });
+      }
+    }
+  } catch (err) {
+    console.warn('Sitemap guides scan skipped:', err.message);
+  }
+
   if (supabaseUrl && supabaseKey) {
     try {
       const [categories, products] = await Promise.all([
