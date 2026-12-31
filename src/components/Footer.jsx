@@ -33,17 +33,18 @@ export default function Footer({ onOpenFeedback, onNotify }) {
               V0RIX<span>9</span>
             </a>
             <p className="footer-desc">{SITE.description}</p>
+            <p className="footer-desc">Founded by <a href="/about.html">Sahil Verma</a> · India</p>
             <div className="social-row">
-              <a className="social-chip" href={SITE.whatsappUrl} target="_blank" rel="noreferrer">
+              <a className="social-chip" href={SITE.whatsappUrl} target="_blank" rel="noreferrer noopener" aria-label="V0RIX9 on WhatsApp">
                 <MessageCircle size={14} /> WhatsApp
               </a>
-              <a className="social-chip" href={SITE.instagramUrl} target="_blank" rel="noreferrer">
+              <a className="social-chip" href={SITE.instagramUrl} target="_blank" rel="noreferrer noopener" aria-label="Sahil Verma, founder of V0RIX9, on Instagram">
                 <Instagram size={14} /> Instagram
               </a>
               <a className="social-chip" href={SITE.telegramUrl} target="_blank" rel="noreferrer">
                 <Send size={14} /> Telegram
               </a>
-              <a className="social-chip" href={SITE.youtubeUrl} target="_blank" rel="noreferrer">
+              <a className="social-chip" href={SITE.youtubeUrl} target="_blank" rel="noreferrer noopener" aria-label="V0RIX9 on YouTube">
                 <Youtube size={14} /> YouTube
               </a>
             </div>
@@ -96,7 +97,7 @@ export default function Footer({ onOpenFeedback, onNotify }) {
         </div>
 
         <div className="footer-bottom">
-          <span>© {SITE.copyrightYear} {SITE.brand}. All rights reserved.</span>
+          <span>© {SITE.copyrightYear} {SITE.brand} · Founded by Sahil Verma. All rights reserved.</span>
           <span>Secure Cashfree Payments · Verified Digital Delivery</span>
         </div>
       </div>

@@ -237,7 +237,7 @@ export default function Navbar({
                           onClick={() => openResult(item)}
                         >
                           {item.image_url ? (
-                            <img src={item.image_url} alt="" className="search-dd-thumb" />
+                            <img src={item.image_url} alt={item.name || 'V0RIX9 product'} loading="lazy" className="search-dd-thumb" />
                           ) : (
                             <span className="search-dd-thumb placeholder">V9</span>
                           )}
@@ -390,7 +390,7 @@ export default function Navbar({
                       onClick={() => openResult(item)}
                     >
                       {item.image_url ? (
-                        <img src={item.image_url} alt="" className="search-dd-thumb" />
+                        <img src={item.image_url} alt={item.name || 'V0RIX9 product'} loading="lazy" className="search-dd-thumb" />
                       ) : (
                         <span className="search-dd-thumb placeholder">V9</span>
                       )}

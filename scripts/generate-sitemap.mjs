@@ -55,7 +55,7 @@ async function run() {
     { loc: `${SITE_URL}/explore`, priority: '0.9', changefreq: 'daily', lastmod: today },
     { loc: `${SITE_URL}/free`, priority: '0.9', changefreq: 'daily', lastmod: today },
     { loc: `${SITE_URL}/category/all`, priority: '0.8', changefreq: 'daily', lastmod: today },
-    { loc: `${SITE_URL}/about.html`, priority: '0.5', changefreq: 'monthly', lastmod: today },
+    { loc: `${SITE_URL}/about.html`, priority: '0.8', changefreq: 'monthly', lastmod: today },
     { loc: `${SITE_URL}/contact.html`, priority: '0.5', changefreq: 'monthly', lastmod: today },
     { loc: `${SITE_URL}/privacy-policy.html`, priority: '0.4', changefreq: 'yearly', lastmod: today },
     { loc: `${SITE_URL}/terms.html`, priority: '0.4', changefreq: 'yearly', lastmod: today },
