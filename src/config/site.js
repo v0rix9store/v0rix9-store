@@ -3,7 +3,8 @@ export const SITE = {
   brand: 'V0RIX9',
   tagline: 'Digital, Elevated',
   description:
-    'A mobile-first digital vault for curated free & paid resources, tools, courses, templates, and creator assets.',
+    'V0RIX9 is an independent Indian digital marketplace and technology creator brand founded by Sahil Verma, offering digital products, creator resources, AI content tools, educational materials, and technology-focused content.',
+  founder: 'Sahil Verma',
   url: 'https://v0rix9.in',
   logo: '/v0rix9-logo1.png',
   logoNight: '/v0rix9-logo1.png',
@@ -15,7 +16,7 @@ export const SITE = {
   instagramHandle: '@ig_vermaa',
   instagramUrl: 'https://www.instagram.com/ig_vermaa/',
   telegramUrl: 'https://t.me/v0rix9',
-  youtubeUrl: 'https://youtube.com/@v0rix9_2.0',
+  youtubeUrl: 'https://www.youtube.com/channel/UCNv-9pSGjqntGZiyvWWNH3g',
   paymentWorkerBase: 'https://v0rix9-payments.v0rix9-store.workers.dev',
   copyrightYear: 2026,
 };

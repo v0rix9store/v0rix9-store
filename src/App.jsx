@@ -246,9 +246,82 @@ export default function App() {
       description.setAttribute('content', productDesc || SITE.description);
     }
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) {
-      canonical.setAttribute('href', `${SITE.url}${path === '/' ? '/' : path}`);
+    const pageUrl = `${SITE.url}${path === '/' ? '/' : path}`;
+    if (canonical) canonical.setAttribute('href', pageUrl);
+    // Keep social cards in sync with the route (brand entity consistency).
+    const metaDesc = description?.getAttribute('content') || SITE.description;
+    const setMeta = (sel, val) => document.querySelector(sel)?.setAttribute('content', val);
+    setMeta('meta[property="og:title"]', document.title);
+    setMeta('meta[property="og:description"]', metaDesc);
+    setMeta('meta[property="og:url"]', pageUrl);
+    setMeta('meta[name="twitter:title"]', document.title);
+    setMeta('meta[name="twitter:description"]', metaDesc);
+    if (currentProduct?.image_url) {
+      setMeta('meta[property="og:image"]', currentProduct.image_url);
+      setMeta('meta[name="twitter:image"]', currentProduct.image_url);
     }
+    // Route-level structured data: Product + BreadcrumbList on product
+    // pages, BreadcrumbList elsewhere. Only real, visible data is used.
+    let ld = document.getElementById('v0rix9-route-ld');
+    if (!ld) {
+      ld = document.createElement('script');
+      ld.type = 'application/ld+json';
+      ld.id = 'v0rix9-route-ld';
+      document.head.appendChild(ld);
+    }
+    const crumbs = [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }];
+    const graph = [];
+    if (currentProduct) {
+      if (currentCategory) {
+        crumbs.push({
+          '@type': 'ListItem',
+          position: 2,
+          name: currentCategory.name,
+          item: `${SITE.url}/category/${slugify(currentCategory.slug || currentCategory.name)}-${currentCategory.id}`,
+        });
+      }
+      crumbs.push({
+        '@type': 'ListItem',
+        position: crumbs.length + 1,
+        name: currentProduct.name,
+        item: pageUrl,
+      });
+      const price = Number(currentProduct.price || 0);
+      graph.push({
+        '@type': 'Product',
+        name: currentProduct.name,
+        description: metaDesc,
+        image: currentProduct.image_url || `${SITE.url}/v0rix9-logo1.png`,
+        url: pageUrl,
+        brand: { '@type': 'Brand', name: 'V0RIX9' },
+        offers: {
+          '@type': 'Offer',
+          url: pageUrl,
+          priceCurrency: 'INR',
+          price: price.toFixed(2),
+          availability: 'https://schema.org/InStock',
+          seller: { '@id': `${SITE.url}/#organization` },
+        },
+      });
+    } else if (currentCategory) {
+      crumbs.push({
+        '@type': 'ListItem',
+        position: 2,
+        name: currentCategory.name,
+        item: pageUrl,
+      });
+    } else if (routeType === 'explore' || routeType === 'free') {
+      crumbs.push({
+        '@type': 'ListItem',
+        position: 2,
+        name: routeType === 'free' ? 'Free Vault' : 'Explore Marketplace',
+        item: pageUrl,
+      });
+    }
+    if (crumbs.length > 1) graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs });
+    ld.textContent = graph.length
+      ? JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
+      : '';
   }, [path, routeType, currentProduct, currentCategory, isKnownRoute]);
 
   if (path === '/control-panel') {
