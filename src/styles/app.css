@@ -2344,6 +2344,70 @@ html[data-theme="dark"] .tint-amber, :root .tint-amber { background: linear-grad
   margin-bottom: 14px;
 }
 
+.ai-status-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.45;
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+
+.ai-status-banner > svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.ai-status-banner > span {
+  flex: 1;
+}
+
+.ai-status-success {
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.ai-status-success > svg {
+  color: rgb(34, 197, 94);
+}
+
+.ai-status-error {
+  border-color: rgba(239, 68, 68, 0.5);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.ai-status-error > svg {
+  color: rgb(239, 68, 68);
+}
+
+.ai-status-info {
+  border-color: var(--accent-border);
+}
+
+.ai-status-close {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.ai-status-close:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
 .ai-prompt-row {
   display: flex;
   gap: 10px;

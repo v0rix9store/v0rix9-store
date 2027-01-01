@@ -2,6 +2,8 @@
 import { getCleanDescription, getFreeDownloadUrl, slugify } from '../config/site';
 
 const AI_SETTINGS_KEY = 'v0rix9-admin-ai-settings';
+const GEMINI_MODEL = 'gemini-2.5-flash';
+const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
 const TYPO_MAP = {
   resourses: 'Resources',
@@ -42,6 +44,95 @@ export function saveAISettings(next) {
     localStorage.setItem(AI_SETTINGS_KEY, JSON.stringify(next || {}));
   } catch {
     // ignore
+  }
+}
+
+function cleanErrorText(value = '') {
+  return String(value || '')
+    .replace(/AIza[0-9A-Za-z_-]+/g, '[hidden key]')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 500);
+}
+
+async function readApiError(res, provider) {
+  let detail = '';
+  let status = '';
+
+  try {
+    const body = await res.text();
+    if (body) {
+      try {
+        const json = JSON.parse(body);
+        detail = json?.error?.message || json?.message || '';
+        status = json?.error?.status || json?.status || '';
+      } catch {
+        detail = body;
+      }
+    }
+  } catch {
+    // Keep the HTTP status below even if the body cannot be read.
+  }
+
+  const cleanDetail = cleanErrorText(detail) || res.statusText || 'Request failed';
+  const cleanStatus = cleanErrorText(status);
+  return `${provider} API error ${res.status}${cleanStatus ? ` ${cleanStatus}` : ''}: ${cleanDetail}`;
+}
+
+function networkError(provider, err) {
+  const detail = cleanErrorText(err?.message || err) || 'Network request failed';
+  return `${provider} API network error: ${detail}`;
+}
+
+export async function testGeminiConnection(settingsOverride) {
+  const settings = settingsOverride || getAISettings();
+  const geminiKey = String(settings?.geminiKey || '').trim();
+
+  if (!geminiKey) {
+    return {
+      ok: false,
+      message: 'Gemini API key is missing. Paste the key above, then test again.',
+    };
+  }
+
+  if (geminiKey.length <= 15) {
+    return {
+      ok: false,
+      message: 'Gemini API key looks incomplete. Paste the full key, then test again.',
+    };
+  }
+
+  try {
+    const res = await fetch(GEMINI_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        // Header, not a ?key= query param, so the key stays out of URLs/logs.
+        'x-goog-api-key': geminiKey,
+      },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: 'Reply with exactly: OK' }] }],
+        generationConfig: { maxOutputTokens: 16, temperature: 0 },
+      }),
+    });
+
+    if (!res.ok) {
+      return { ok: false, message: await readApiError(res, 'Gemini') };
+    }
+
+    const data = await res.json();
+    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    if (!reply.trim()) {
+      const finishReason = data?.candidates?.[0]?.finishReason;
+      return {
+        ok: false,
+        message: `Gemini API responded but returned no text${finishReason ? ` (${cleanErrorText(finishReason)})` : ''}.`,
+      };
+    }
+
+    return { ok: true, message: `Gemini API working (${GEMINI_MODEL}).` };
+  } catch (err) {
+    return { ok: false, message: networkError('Gemini', err) };
   }
 }
 
@@ -156,14 +247,20 @@ function buildSmartDraft(promptText, categories, isFree) {
   };
 }
 
-export async function generateProductWithAI({ rawInput, categories = [], isFree = false }) {
+export async function generateProductWithAI({
+  rawInput,
+  categories = [],
+  isFree = false,
+  settings: settingsOverride,
+}) {
   const promptText = String(rawInput || '').trim();
   if (!promptText) {
     throw new Error('Enter a product name, filename, or short idea first.');
   }
 
   const fallback = buildSmartDraft(promptText, categories, isFree);
-  const settings = getAISettings();
+  const settings = settingsOverride || getAISettings();
+  const aiErrors = [];
 
   if (settings.workerUrl && /^https:\/\//.test(settings.workerUrl.trim())) {
     try {
@@ -181,53 +278,74 @@ export async function generateProductWithAI({ rawInput, categories = [], isFree 
         const json = await res.json();
         return { ...fallback, ...json, source: 'Live AI Worker' };
       }
-    } catch {
-      // Fall back to local engine
+      aiErrors.push(await readApiError(res, 'Live AI Worker'));
+    } catch (err) {
+      aiErrors.push(networkError('Live AI Worker', err));
     }
   }
 
-  if (settings.geminiKey && settings.geminiKey.trim().length > 15) {
+  const geminiKey = String(settings.geminiKey || '').trim();
+  if (geminiKey && geminiKey.length <= 15) {
+    aiErrors.push('Gemini API key looks incomplete. Paste the full key, then test again.');
+  } else if (geminiKey) {
     try {
       const catNames = categories.map((c) => `${c.name} (id: ${c.id})`).join(', ');
       const sysPrompt = `You are the V0RIX9 digital store product copywriter. Given raw input "${promptText}" (isFree: ${isFree}), return ONLY valid JSON with keys: name (clean crisp title without underscores or typos), short_description (max 110 chars, punchy, no prefix like "Short Description:"), description (3-5 crisp lines with bullet points), product_type (2 words max), category_id (best matching id from [${catNames}] or ""), price (string number in INR, "0" if isFree).`;
 
-      const res = await fetch(
-        'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            // Header, not a ?key= query param, so the key stays out of URLs/logs.
-            'x-goog-api-key': settings.geminiKey.trim(),
-          },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: sysPrompt }] }],
-            generationConfig: { responseMimeType: 'application/json' },
-          }),
-        }
-      );
+      const res = await fetch(GEMINI_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          // Header, not a ?key= query param, so the key stays out of URLs/logs.
+          'x-goog-api-key': geminiKey,
+        },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: sysPrompt }] }],
+          generationConfig: { responseMimeType: 'application/json' },
+        }),
+      });
 
-      if (res.ok) {
+      if (!res.ok) {
+        aiErrors.push(await readApiError(res, 'Gemini'));
+      } else {
         const data = await res.json();
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-        const parsed = JSON.parse(text);
-        return {
-          ...fallback,
-          name: parsed.name || fallback.name,
-          short_description: cleanShortCopy(parsed.short_description || fallback.short_description),
-          description: parsed.description || fallback.description,
-          product_type: parsed.product_type || fallback.product_type,
-          category_id: parsed.category_id || fallback.category_id,
-          price: isFree ? '0' : String(parsed.price || fallback.price),
-          source: 'Gemini Live AI',
-        };
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        if (!reply.trim()) {
+          const finishReason = data?.candidates?.[0]?.finishReason;
+          aiErrors.push(
+            `Gemini API responded but returned no text${finishReason ? ` (${cleanErrorText(finishReason)})` : ''}.`
+          );
+        } else {
+          const jsonText = reply
+            .trim()
+            .replace(/^```(?:json)?\s*/i, '')
+            .replace(/\s*```$/, '');
+          const parsed = JSON.parse(jsonText);
+          return {
+            ...fallback,
+            name: parsed.name || fallback.name,
+            short_description: cleanShortCopy(parsed.short_description || fallback.short_description),
+            description: parsed.description || fallback.description,
+            product_type: parsed.product_type || fallback.product_type,
+            category_id: parsed.category_id || fallback.category_id,
+            price: isFree ? '0' : String(parsed.price || fallback.price),
+            source: 'Gemini Live AI',
+          };
+        }
       }
-    } catch {
-      // Fall back cleanly
+    } catch (err) {
+      if (err instanceof SyntaxError) {
+        aiErrors.push('Gemini API responded, but its product JSON could not be read.');
+      } else {
+        aiErrors.push(networkError('Gemini', err));
+      }
     }
   }
 
-  return fallback;
+  return {
+    ...fallback,
+    ai_error: aiErrors.length ? aiErrors.join(' | ') : undefined,
+  };
 }
 
 export function runStoreAudit({ products = [], categories = [], orders = [], reviews = [], feedback = [] }) {
