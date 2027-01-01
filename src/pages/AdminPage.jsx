@@ -54,6 +54,7 @@ import {
   normalizeProductTitle,
   runStoreAudit,
   saveAISettings,
+  testGeminiConnection,
 } from '../services/aiAdmin';
 
 const EMPTY_PRODUCT = {
@@ -113,6 +114,8 @@ export default function AdminPage({ theme, onToggleTheme, onNotify, onNavigate, 
   const [aiBusy, setAiBusy] = useState(false);
   const [aiSettings, setAiSettings] = useState(() => getAISettings());
   const [showAiConfig, setShowAiConfig] = useState(false);
+  const [aiStatus, setAiStatus] = useState(null);
+  const [aiTestBusy, setAiTestBusy] = useState(false);
 
   const isAdmin = session?.user?.app_metadata?.role === 'admin';
 
@@ -207,15 +210,18 @@ export default function AdminPage({ theme, onToggleTheme, onNotify, onNavigate, 
     const raw = (customInput ?? aiPrompt ?? productForm.name).trim();
     if (!raw) {
       onNotify('Type a rough title or filename first (e.g. "500tb_reels_bundle").');
-      return;
+      return false;
     }
     setAiBusy(true);
     try {
+      // Use the key currently typed in the panel, even if Save was not tapped.
+      saveAISettings(aiSettings);
       const isFree = Number(productForm.price || 0) <= 0;
       const draft = await generateProductWithAI({
         rawInput: raw,
         categories: data.categories,
         isFree,
+        settings: aiSettings,
       });
       setProductForm((prev) => ({
         ...prev,
@@ -226,11 +232,56 @@ export default function AdminPage({ theme, onToggleTheme, onNotify, onNavigate, 
         category_id: draft.category_id || prev.category_id,
         price: isFree ? '0' : prev.price && Number(prev.price) > 0 ? prev.price : draft.price,
       }));
-      onNotify(`Filled with ${draft.source}! Review & save.`);
+
+      if (draft.ai_error) {
+        setAiStatus({
+          type: 'error',
+          message: `${draft.source} used because live AI failed. ${draft.ai_error}`,
+        });
+        onNotify(`Filled with ${draft.source}. Live AI error is shown in the banner.`);
+      } else if (draft.source === 'Gemini Live AI' || draft.source === 'Live AI Worker') {
+        setAiStatus({
+          type: 'success',
+          message: `${draft.source} generated this draft. Review it before saving.`,
+        });
+        onNotify(`Filled with ${draft.source}! Review & save.`);
+      } else {
+        setAiStatus({
+          type: 'info',
+          message:
+            'Built-in V0RIX9 AI used. Paste a Gemini key in AI Engine and tap Test Gemini API for live AI.',
+        });
+        onNotify(`Filled with ${draft.source}! Review & save.`);
+      }
+      return true;
     } catch (err) {
-      onNotify(err?.message || 'AI Magic Fill failed.');
+      const message = err?.message || 'AI Magic Fill failed.';
+      setAiStatus({ type: 'error', message });
+      onNotify(message);
+      return false;
     } finally {
       setAiBusy(false);
+    }
+  }
+
+  async function handleTestGemini() {
+    setAiTestBusy(true);
+    setAiStatus({ type: 'info', message: 'Testing Gemini API with the key in this browser...' });
+    try {
+      // Save first so the tested key is exactly the one generation will use.
+      saveAISettings(aiSettings);
+      const result = await testGeminiConnection(aiSettings);
+      setAiStatus({
+        type: result.ok ? 'success' : 'error',
+        message: result.message,
+      });
+      onNotify(result.message);
+    } catch (err) {
+      const message = err?.message || 'Gemini API test failed.';
+      setAiStatus({ type: 'error', message });
+      onNotify(message);
+    } finally {
+      setAiTestBusy(false);
     }
   }
 
@@ -481,6 +532,20 @@ export default function AdminPage({ theme, onToggleTheme, onNotify, onNavigate, 
   const isFreePrice = Number(productForm.price || 0) <= 0;
   const activeProdImg = productPreview || productForm.image_url;
   const activeCatImg = categoryPreview || categoryForm.image_url;
+  const aiStatusBanner = aiStatus ? (
+    <div className={`ai-status-banner ai-status-${aiStatus.type}`} role="status">
+      {aiStatus.type === 'success' ? <CheckCircle2 size={17} /> : <AlertTriangle size={17} />}
+      <span>{aiStatus.message}</span>
+      <button
+        type="button"
+        className="ai-status-close"
+        aria-label="Dismiss AI status"
+        onClick={() => setAiStatus(null)}
+      >
+        <X size={15} />
+      </button>
+    </div>
+  ) : null;
 
   return (
     <div className="admin-layout">
@@ -725,13 +790,23 @@ export default function AdminPage({ theme, onToggleTheme, onNotify, onNavigate, 
                     Paste a rough filename or idea — AI will clean the title, pick the right category, write SEO copy, and jump straight to the upload form.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => setShowAiConfig((v) => !v)}
-                >
-                  <Settings size={14} /> AI Engine
-                </button>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    disabled={aiTestBusy}
+                    onClick={handleTestGemini}
+                  >
+                    <RefreshCw size={14} /> {aiTestBusy ? 'Testing...' : 'Test Gemini API'}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() => setShowAiConfig((v) => !v)}
+                  >
+                    <Settings size={14} /> AI Engine
+                  </button>
+                </div>
               </div>
 
               {showAiConfig && (
@@ -743,7 +818,7 @@ export default function AdminPage({ theme, onToggleTheme, onNotify, onNavigate, 
                         type="url"
                         placeholder="https://your-ai-worker.workers.dev"
                         value={aiSettings.workerUrl || ''}
-                        onChange={(e) => setAiSettings({ ...aiSettings, workerUrl: e.target.value })}
+                        onChange={(e) => { setAiSettings({ ...aiSettings, workerUrl: e.target.value }); setAiStatus(null); }}
                       />
                     </label>
                     <label className="form-field">
@@ -752,28 +827,37 @@ export default function AdminPage({ theme, onToggleTheme, onNotify, onNavigate, 
                         type="password"
                         placeholder="AIza..."
                         value={aiSettings.geminiKey || ''}
-                        onChange={(e) => setAiSettings({ ...aiSettings, geminiKey: e.target.value })}
+                        onChange={(e) => { setAiSettings({ ...aiSettings, geminiKey: e.target.value }); setAiStatus(null); }}
                       />
                     </label>
                   </div>
-                  <div style={{ display: 'flex', gap: 10, marginTop: 10 }}>
+                  <div style={{ display: 'flex', gap: 10, marginTop: 10, flexWrap: 'wrap', alignItems: 'center' }}>
                     <button
                       type="button"
                       className="btn btn-primary"
                       onClick={() => {
                         saveAISettings(aiSettings);
-                        setShowAiConfig(false);
                         onNotify('AI settings saved locally.');
                       }}
                     >
                       Save AI Settings
                     </button>
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      disabled={aiTestBusy}
+                      onClick={handleTestGemini}
+                    >
+                      <RefreshCw size={14} /> {aiTestBusy ? 'Testing...' : 'Test Gemini API'}
+                    </button>
                     <span className="muted" style={{ fontSize: 12, alignSelf: 'center' }}>
-                      Leave blank to use Built-in V0RIX9 Smart AI (works offline &amp; free).
+                      Test uses the key currently typed above and saves it in this browser. Leave blank to use Built-in V0RIX9 Smart AI (works offline &amp; free).
                     </span>
                   </div>
                 </div>
               )}
+
+              {aiStatusBanner}
 
               <div className="ai-prompt-row">
                 <input
@@ -787,8 +871,8 @@ export default function AdminPage({ theme, onToggleTheme, onNotify, onNavigate, 
                   disabled={aiBusy}
                   onClick={async () => {
                     setEditingProductId(null);
-                    setTab('products');
-                    await handleMagicFill(aiPrompt);
+                    const generated = await handleMagicFill(aiPrompt);
+                    if (generated) setTab('products');
                   }}
                 >
                   <Sparkles size={15} /> {aiBusy ? 'Generating...' : 'Generate & Open Form'}
@@ -864,6 +948,8 @@ export default function AdminPage({ theme, onToggleTheme, onNotify, onNavigate, 
                   <Wand2 size={14} /> {aiBusy ? 'Writing...' : 'AI Magic Fill'}
                 </button>
               </div>
+
+              {aiStatusBanner}
 
               <form className="form-stack" onSubmit={handleSaveProduct}>
                 {/* Clean Free vs Paid Mode Switcher */}
