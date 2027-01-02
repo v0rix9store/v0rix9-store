@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import { SITE, cleanDisplayLabel, formatINR, productPath } from '../config/site';
+import InstallAppButton from './InstallAppButton';
 
 const RECENT_SEARCH_KEY = 'v0rix9-recent-searches';
 
@@ -293,6 +294,8 @@ export default function Navbar({
             >
               <Search size={18} />
             </button>
+
+            <InstallAppButton variant="header" currentPath={currentPath} />
 
             <button
               type="button"

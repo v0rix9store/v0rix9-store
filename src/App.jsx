@@ -6,7 +6,6 @@ import { fetchStorefrontData, isSupabaseConfigured } from './services/supabase';
 import Navbar from './components/Navbar';
 import AnimatedBackground from './components/AnimatedBackground';
 import Footer from './components/Footer';
-import InstallAppButton from './components/InstallAppButton';
 import { CheckoutModal, FeedbackModal, ReviewModal } from './components/Modals';
 import { QuickViewModal, WishlistDrawer } from './components/StoreOverlays';
 import HomePage from './pages/HomePage';
@@ -446,12 +445,6 @@ export default function App() {
       </PageErrorBoundary>
 
       <Footer onOpenFeedback={() => setFeedbackOpen(true)} onNotify={notify} />
-
-      <InstallAppButton
-        variant="floating"
-        currentPath={path}
-        hidden={Boolean(checkoutProduct || quickViewProduct || wishlistDrawerOpen)}
-      />
 
       <WishlistDrawer
         open={wishlistDrawerOpen}
