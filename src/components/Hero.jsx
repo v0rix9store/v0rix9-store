@@ -12,7 +12,7 @@ export default function Hero({
   onOpenFree,
 }) {
   const isDay = theme === 'light';
-  const nightLogo = SITE?.logoNight || SITE?.logo || '/v0rix9-logo.png';
+  const nightLogo = SITE?.logoNight || SITE?.logo || '/v0rix9-logo1.png';
   const dayFallback = SITE?.logoDayFallback || '/v0rix9-logo.jpg';
   const [daySrc, setDaySrc] = useState(SITE?.logoDay || '/v0rix9-logo.png');
   const sectionRef = useRef(null);

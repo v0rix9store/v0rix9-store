@@ -139,17 +139,19 @@ export async function testGeminiConnection(settingsOverride) {
 export function normalizeProductTitle(raw = '') {
   const spaced = String(raw)
     .replace(/[_|]+/g, ' ')
-    .replace(/\s*-\s*/g, ' — ')
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 
   if (!spaced) return '';
 
+  const smallWords = new Set(['a', 'an', 'and', 'for', 'in', 'of', 'on', 'the', 'to', 'with']);
   return spaced
     .split(' ')
-    .map((word) => {
+    .map((word, index) => {
       const lower = word.toLowerCase();
       if (TYPO_MAP[lower]) return TYPO_MAP[lower];
+      if (index > 0 && smallWords.has(lower)) return lower;
       if (/^\d+(tb|gb|mb|k)\+?$/i.test(word)) return word.toUpperCase();
       if (/^[A-Z0-9+&-]{2,}$/.test(word) && word.length <= 5) return word;
       return word.charAt(0).toUpperCase() + word.slice(1);
