@@ -474,7 +474,7 @@ export function runStoreAudit({ products = [], categories = [], orders = [], rev
   if (emptyCats.length > 0) {
     issues.push({
       id: 'empty-cats',
-      severity: 'low',
+      severity: 'info',
       type: 'go_tab',
       tab: 'categories',
       title: `${emptyCats.length} Empty Categor${emptyCats.length > 1 ? 'ies' : 'y'}`,
@@ -486,7 +486,7 @@ export function runStoreAudit({ products = [], categories = [], orders = [], rev
     40,
     100 -
       issues.reduce(
-        (acc, item) => acc + (item.severity === 'high' ? 12 : item.severity === 'medium' ? 6 : 3),
+        (acc, item) => acc + (item.severity === 'high' ? 12 : item.severity === 'medium' ? 6 : item.severity === 'low' ? 3 : 0),
         0
       )
   );
