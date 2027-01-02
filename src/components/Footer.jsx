@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { ArrowRight, Instagram, Mail, MessageCircle, Send, Youtube } from 'lucide-react';
 import { SITE } from '../config/site';
 import { subscribeNewsletter } from '../services/supabase';
+import InstallAppButton from './InstallAppButton';
 
 export default function Footer({ onOpenFeedback, onNotify }) {
   const [email, setEmail] = useState('');
@@ -47,6 +48,7 @@ export default function Footer({ onOpenFeedback, onNotify }) {
               <a className="social-chip" href={SITE.youtubeUrl} target="_blank" rel="noreferrer noopener" aria-label="V0RIX9 on YouTube">
                 <Youtube size={14} /> YouTube
               </a>
+              <InstallAppButton onNotify={onNotify} />
             </div>
           </div>
 

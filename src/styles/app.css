@@ -3781,3 +3781,131 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
   .product-grid { gap: 10px; }
   .product-grid .ap-gallery-desc { display: none; }
 }
+
+/* =========================================================
+   AUDIT FIXES 2027-01-02
+   ========================================================= */
+/* Header: search must shrink instead of pushing/overlapping the nav */
+.header-search-wrap { min-width: 0; }
+.header-nav { flex-shrink: 0; white-space: nowrap; }
+.header-nav button { white-space: nowrap; }
+@media (max-width: 1240px) {
+  .header-search-wrap { max-width: 320px; }
+  .header-inner { gap: 14px; }
+  .header-nav button { padding: 8px 9px; }
+}
+@media (max-width: 1080px) {
+  .header-search-wrap { max-width: 230px; }
+  .theme-pill-btn span { display: none; }
+  .theme-pill-btn { width: 38px; padding: 0; justify-content: center; }
+}
+
+/* Homepage: remove the stacked blank gap between category shelf and
+   Latest Drops (section padding + carousel bottom padding + nav row) */
+.v9-home-3d .ap-section { padding: clamp(20px, 3vw, 36px) 0; }
+.v9-home-3d .ap-carousel-track { padding-top: 10px; padding-bottom: 14px; }
+.v9-home-3d .ap-carousel-nav { margin-top: 0; }
+.v9-home-3d .ap-section + .ap-section { padding-top: clamp(8px, 1.6vw, 18px); }
+
+/* Footer: no clipped text at desktop widths */
+.footer-grid > * { min-width: 0; }
+.footer-desc, .footer-subtext { max-width: 100%; overflow-wrap: break-word; }
+.footer-contact-meta a { overflow-wrap: anywhere; }
+.footer-bottom span { min-width: 0; overflow-wrap: break-word; }
+@media (max-width: 1240px) {
+  .footer-grid { grid-template-columns: 1.15fr 0.8fr 1.05fr; gap: 28px; }
+}
+
+/* FREE badge on card image — unmissable on free products */
+.ap-gallery-stage, .ap-showcase-media { position: relative; }
+.v9-free-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: #16a34a;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  box-shadow: 0 6px 18px rgba(22, 163, 74, 0.45);
+  pointer-events: none;
+}
+
+/* PWA install button + iOS help */
+.v9-install-wrap { position: relative; display: inline-flex; }
+.v9-install-btn { cursor: pointer; }
+.v9-install-help {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  z-index: 5;
+  width: min(300px, 80vw);
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.55;
+  box-shadow: var(--shadow-lg);
+}
+.v9-install-help button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+}
+
+/* Floating corner Install App button — sits above the mobile bottom nav
+   (62px) and the product sticky buy bar, below modals (z 55 < 60/70). */
+.v9-install-float-wrap {
+  position: fixed;
+  right: 18px;
+  bottom: 22px;
+  z-index: 55;
+  display: inline-flex;
+}
+.v9-install-float {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(135deg, var(--accent-deep, #be123c), var(--accent, #e11d48));
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 14px 34px rgba(225, 29, 72, 0.42);
+  transition: transform 220ms var(--ease-apple), box-shadow 220ms var(--ease-apple);
+}
+.v9-install-float:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(225, 29, 72, 0.5); }
+.v9-install-float:active { transform: scale(0.96); }
+.v9-install-float-close {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+.v9-install-float-wrap .v9-install-help { right: 0; left: auto; }
+@media (max-width: 720px) {
+  .v9-install-float-wrap { right: 14px; bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .v9-install-float-wrap.is-product { bottom: calc(92px + env(safe-area-inset-bottom)); }
+  .v9-install-float { padding: 11px 15px; font-size: 13px; }
+}

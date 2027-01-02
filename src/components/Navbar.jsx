@@ -14,7 +14,7 @@ import {
   Sun,
   X,
 } from 'lucide-react';
-import { SITE, formatINR, productPath } from '../config/site';
+import { SITE, cleanDisplayLabel, formatINR, productPath } from '../config/site';
 
 const RECENT_SEARCH_KEY = 'v0rix9-recent-searches';
 
@@ -237,13 +237,13 @@ export default function Navbar({
                           onClick={() => openResult(item)}
                         >
                           {item.image_url ? (
-                            <img src={item.image_url} alt={item.name || 'V0RIX9 product'} loading="lazy" className="search-dd-thumb" />
+                            <img src={item.image_url} alt={item.name || 'V0RIX9 product'} loading="lazy" className="search-dd-thumb" decoding="async" width="84" height="84" />
                           ) : (
                             <span className="search-dd-thumb placeholder">V9</span>
                           )}
                           <span className="search-dd-copy">
                             <strong>{cleanLabel(item.name)}</strong>
-                            <small>{item.product_type || 'Digital Asset'}</small>
+                            <small>{cleanDisplayLabel(item.product_type || 'Digital Asset')}</small>
                           </span>
                           <span className={`search-dd-price ${isFree ? 'is-free' : ''}`}>
                             {formatINR(item.price)}
@@ -390,7 +390,7 @@ export default function Navbar({
                       onClick={() => openResult(item)}
                     >
                       {item.image_url ? (
-                        <img src={item.image_url} alt={item.name || 'V0RIX9 product'} loading="lazy" className="search-dd-thumb" />
+                        <img src={item.image_url} alt={item.name || 'V0RIX9 product'} loading="lazy" className="search-dd-thumb" decoding="async" width="84" height="84" />
                       ) : (
                         <span className="search-dd-thumb placeholder">V9</span>
                       )}

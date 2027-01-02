@@ -6,8 +6,8 @@ export const SITE = {
     'V0RIX9 is an independent Indian digital marketplace and technology creator brand founded by Sahil Verma, offering digital products, creator resources, AI content tools, educational materials, and technology-focused content.',
   founder: 'Sahil Verma',
   url: 'https://v0rix9.in',
-  logo: '/v0rix9-logo1.png',
-  logoNight: '/v0rix9-logo1.png',
+  logo: '/v0rix9-logo.png',
+  logoNight: '/v0rix9-logo.png',
   logoDay: '/v0rix9-logo.png',
   logoDayFallback: '/v0rix9-icon.svg', // must exist in public/ (previous .jpg fallback 404'd)
   email: 'v0rix9.store@gmail.com',
@@ -17,9 +17,20 @@ export const SITE = {
   instagramUrl: 'https://www.instagram.com/ig_vermaa/',
   telegramUrl: 'https://t.me/v0rix9',
   youtubeUrl: 'https://www.youtube.com/channel/UCNv-9pSGjqntGZiyvWWNH3g',
+  apkDownloadUrl: 'https://drive.google.com/uc?export=download&id=1adIfWfVPGhCiR8Fq6bRiNSB6yEuTU2jW',
   paymentWorkerBase: 'https://v0rix9-payments.v0rix9-store.workers.dev',
-  copyrightYear: 2026,
+  copyrightYear: new Date().getFullYear(),
 };
+
+// Display-only spelling cleanup for labels stored in the database.
+// URLs, slugs and stored data are never changed by this helper.
+export const cleanDisplayLabel = (value = '') =>
+  String(value)
+    .replace(/\bUSEFULL\b/gi, 'USEFUL')
+    .replace(/\bSTUDY\s+METRIAL\b/gi, 'STUDY MATERIAL')
+    .replace(/\bMETRIAL\b/gi, 'MATERIAL')
+    .replace(/\s+/g, ' ')
+    .trim();
 
 export const formatINR = (amount) => {
   const num = Number(amount || 0);

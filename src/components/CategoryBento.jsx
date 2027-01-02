@@ -1,7 +1,7 @@
 // src/components/CategoryBento.jsx
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Layers } from 'lucide-react';
-import { categoryPath } from '../config/site';
+import { categoryPath, cleanDisplayLabel } from '../config/site';
 import { tiltLeave, tiltMove } from '../hooks/useTilt';
 
 const TINT_THEMES = ['rose', 'sky', 'lavender', 'silver', 'mint', 'amber'];
@@ -111,15 +111,16 @@ export default function CategoryBento({ categories, products, onNavigate }) {
       href: '/category/all',
       image_url: '',
     },
-    ...categories.map((cat) => {
-      const count = products.filter((p) => p.category_id === cat.id).length;
-      return {
+    ...categories
+      .map((cat) => ({ cat, count: products.filter((p) => p.category_id === cat.id).length }))
+      .filter(({ count }) => count > 0)
+      .map(({ cat, count }) => ({
         ...cat,
-        eyebrow: count > 0 ? `${count} ${count === 1 ? 'ITEM' : 'ITEMS'} AVAILABLE` : 'COLLECTION',
-        subtitle: `Explore curated ${cat.name.toLowerCase()} & digital tools.`,
+        name: cleanDisplayLabel(cat.name),
+        eyebrow: `${count} ${count === 1 ? 'ITEM' : 'ITEMS'} AVAILABLE`,
+        subtitle: `Explore curated ${cleanDisplayLabel(cat.name).toLowerCase()} & digital tools.`,
         href: categoryPath(cat),
-      };
-    }),
+      })),
   ];
 
   return (
@@ -165,7 +166,7 @@ export default function CategoryBento({ categories, products, onNavigate }) {
 
                 <div className="ap-showcase-media">
                   {cat.image_url ? (
-                    <img src={cat.image_url} alt={cat.name} loading="lazy" />
+                    <img src={cat.image_url} alt={cat.name} loading="lazy" decoding="async" width="640" height="640" />
                   ) : (
                     <div className="ap-showcase-all-art">
                       <Layers size={42} />
