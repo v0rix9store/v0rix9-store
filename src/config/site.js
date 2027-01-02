@@ -6,8 +6,8 @@ export const SITE = {
     'V0RIX9 is an independent Indian digital marketplace and technology creator brand founded by Sahil Verma, offering digital products, creator resources, AI content tools, educational materials, and technology-focused content.',
   founder: 'Sahil Verma',
   url: 'https://v0rix9.in',
-  logo: '/v0rix9-logo.png',
-  logoNight: '/v0rix9-logo.png',
+  logo: '/v0rix9-logo1.png',
+  logoNight: '/v0rix9-logo1.png',
   logoDay: '/v0rix9-logo.png',
   logoDayFallback: '/v0rix9-icon.svg', // must exist in public/ (previous .jpg fallback 404'd)
   email: 'v0rix9.store@gmail.com',
