@@ -1,4 +1,5 @@
 // src/pages/CategoryPage.jsx
+import { cleanDisplayLabel } from '../config/site';
 import React, { useMemo, useState } from 'react';
 import { ArrowLeft, Search, X } from 'lucide-react';
 import { ProductCard } from '../components/ProductShelf';
@@ -93,14 +94,14 @@ export default function CategoryPage({
             Categories
           </a>
           <span>/</span>
-          <strong>{category.name}</strong>
+          <strong>{cleanDisplayLabel(category.name)}</strong>
         </div>
 
         <div className="catalog-hero">
           <div>
             <div className="eyebrow">COLLECTION</div>
             <h1 className="catalog-hero-title">
-              {category.name}.{' '}
+              {cleanDisplayLabel(category.name)}.{' '}
               <span>Curated digital assets ready for instant use.</span>
             </h1>
           </div>
@@ -117,8 +118,8 @@ export default function CategoryPage({
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={`Search inside ${category.name}...`}
-              aria-label={`Search ${category.name}`}
+              placeholder={`Search inside ${cleanDisplayLabel(category.name)}...`}
+              aria-label={`Search ${cleanDisplayLabel(category.name)}`}
             />
             {query && (
               <button

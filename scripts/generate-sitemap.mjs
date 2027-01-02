@@ -90,12 +90,15 @@ async function run() {
           supabaseKey
         ),
         fetchJson(
-          `${supabaseUrl}/rest/v1/products?select=id,name,slug,created_at&status=eq.published`,
+          `${supabaseUrl}/rest/v1/products?select=id,name,slug,created_at,category_id&status=eq.published`,
           supabaseKey
         ),
       ]);
 
-      for (const c of categories || []) {
+      // Skip empty categories: they are hidden in the public UI, so they
+      // should not be advertised to search engines either.
+      const usedCategoryIds = new Set((products || []).map((p) => p.category_id));
+      for (const c of (categories || []).filter((c) => usedCategoryIds.has(c.id))) {
         entries.push({
           loc: `${SITE_URL}/category/${encodeURIComponent(`${slugify(c.slug || c.name)}-${c.id}`)}`,
           priority: '0.8',

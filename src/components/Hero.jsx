@@ -12,7 +12,7 @@ export default function Hero({
   onOpenFree,
 }) {
   const isDay = theme === 'light';
-  const nightLogo = SITE?.logoNight || SITE?.logo || '/v0rix9-logo1.png';
+  const nightLogo = SITE?.logoNight || SITE?.logo || '/v0rix9-logo.png';
   const dayFallback = SITE?.logoDayFallback || '/v0rix9-logo.jpg';
   const [daySrc, setDaySrc] = useState(SITE?.logoDay || '/v0rix9-logo.png');
   const sectionRef = useRef(null);
@@ -239,8 +239,8 @@ export default function Hero({
             <img
               src={daySrc}
               alt="V0RIX9 emblem"
-              width="1402"
-              height="1122"
+              width="900"
+              height="720"
               fetchPriority="high"
               onError={() => {
                 if (daySrc !== dayFallback) setDaySrc(dayFallback);
@@ -251,8 +251,8 @@ export default function Hero({
             <img
               src={nightLogo}
               alt="V0RIX9 emblem"
-              width="1402"
-              height="1122"
+              width="900"
+              height="720"
               fetchPriority="high"
               className="hero-full-logo logo-night is-visible"
             />

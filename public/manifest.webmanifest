@@ -1,17 +1,18 @@
 {
-  "name": "V0RIX9 \u2014 Digital Marketplace",
+  "name": "V0RIX9 — Digital Marketplace",
   "short_name": "V0RIX9",
   "description": "V0RIX9 is an independent Indian digital marketplace and technology creator brand founded by Sahil Verma, offering digital products, creator resources, AI content tools, educational materials, and technology-focused content.",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#050507",
   "theme_color": "#050507",
+  "categories": ["shopping", "education", "productivity"],
   "icons": [
-    {
-      "src": "/v0rix9-logo1.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    { "src": "/v0rix9-logo1.png", "sizes": "1402x1122", "type": "image/png", "purpose": "any" },
+    { "src": "/v0rix9-logo.png", "sizes": "1402x1122", "type": "image/png", "purpose": "any" },
+    { "src": "/v0rix9-logo1.png", "sizes": "1402x1122", "type": "image/png", "purpose": "maskable" }
   ]
 }

@@ -3,6 +3,7 @@
 # the Cashfree checkout SDK, Supabase, and Google Drive downloads each need
 # allow-listing and testing first (see audit report).
 /*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN

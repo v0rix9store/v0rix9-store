@@ -476,7 +476,7 @@ export function runStoreAudit({ products = [], categories = [], orders = [], rev
       type: 'go_tab',
       tab: 'categories',
       title: `${emptyCats.length} Empty Categor${emptyCats.length > 1 ? 'ies' : 'y'}`,
-      detail: `No items yet in: ${emptyCats.map((c) => c.name).join(', ')}.`,
+      detail: `Hidden from the public store until filled: ${emptyCats.map((c) => c.name).join(', ')}. Add a product or rename/delete the category.`,
     });
   }
 

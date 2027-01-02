@@ -477,6 +477,17 @@ export default function AdminPage({ theme, onToggleTheme, onNotify, onNavigate, 
 
   const audit = useMemo(() => runStoreAudit(data), [data]);
 
+  const filteredOrders = data.orders.filter(
+    (o) =>
+      o.status !== 'archived' &&
+      (orderFilter === 'all' || o.status === orderFilter) &&
+      `${o.order_number || ''} ${o.customer_name || ''} ${o.email || ''} ${
+        o.product_name_snapshot || ''
+      }`
+        .toLowerCase()
+        .includes(search.toLowerCase())
+  );
+
   if (!isAdmin) {
     return (
       <main className="page-wrap">
@@ -1330,18 +1341,30 @@ export default function AdminPage({ theme, onToggleTheme, onNotify, onNavigate, 
               </button>
             </div>
 
-            {data.orders
-              .filter(
-                (o) =>
-                  o.status !== 'archived' &&
-                  (orderFilter === 'all' || o.status === orderFilter) &&
-                  `${o.order_number || ''} ${o.customer_name || ''} ${o.email || ''} ${
-                    o.product_name_snapshot || ''
-                  }`
-                    .toLowerCase()
-                    .includes(search.toLowerCase())
-              )
-              .map((o) => {
+            {filteredOrders.length === 0 && (
+              <div className="empty-box" style={{ marginTop: 16 }}>
+                <strong>No orders match this filter.</strong>
+                <p style={{ margin: '6px 0 0' }}>
+                  {orderFilter === 'all' && !search
+                    ? 'New orders will appear here as soon as a customer checks out.'
+                    : 'Try a different status or clear the search to see all orders.'}
+                </p>
+                {(orderFilter !== 'all' || search) && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    style={{ marginTop: 12 }}
+                    onClick={() => {
+                      setOrderFilter('all');
+                      setSearch('');
+                    }}
+                  >
+                    Show All Orders
+                  </button>
+                )}
+              </div>
+            )}
+            {filteredOrders.map((o) => {
                 const replyMsg = buildOrderReply(o);
                 const digits = String(o.whatsapp || o.phone || '').replace(/\D/g, '');
                 return (

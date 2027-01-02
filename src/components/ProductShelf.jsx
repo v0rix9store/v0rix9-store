@@ -1,7 +1,7 @@
 // src/components/ProductShelf.jsx
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Eye, Heart } from 'lucide-react';
-import { formatINR, productPath } from '../config/site';
+import { cleanDisplayLabel, formatINR, productPath } from '../config/site';
 import { tiltLeave, tiltMove } from '../hooks/useTilt';
 
 export function formatCleanTitle(raw = '') {
@@ -119,7 +119,7 @@ export function ProductCard({
 
         <div className="ap-showcase-head">
           <span className="ap-showcase-eyebrow">
-            {isFree ? 'FREE DROP' : item.is_featured ? 'FEATURED' : item.product_type || 'NEW'}
+            {isFree ? 'FREE DROP' : item.is_featured ? 'FEATURED' : cleanDisplayLabel(item.product_type || 'NEW')}
           </span>
           <h3 className="ap-showcase-title">{title}</h3>
           <p className="ap-showcase-price">
@@ -128,8 +128,9 @@ export function ProductCard({
         </div>
 
         <div className="ap-showcase-media square-fit">
+          {isFree && <span className="v9-free-badge">FREE</span>}
           {item.image_url ? (
-            <img src={item.image_url} alt={title} loading="lazy" />
+            <img src={item.image_url} alt={title} loading="lazy" decoding="async" width="640" height="640" />
           ) : (
             <div className="ap-gallery-placeholder">V9</div>
           )}
@@ -191,8 +192,9 @@ export function ProductCard({
       </div>
 
       <div className="ap-gallery-stage">
+        {isFree && <span className="v9-free-badge">FREE</span>}
         {item.image_url ? (
-          <img src={item.image_url} alt={title} loading="lazy" />
+          <img src={item.image_url} alt={title} loading="lazy" decoding="async" width="640" height="640" />
         ) : (
           <div className="ap-gallery-placeholder">V9</div>
         )}

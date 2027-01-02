@@ -1,7 +1,7 @@
 // src/pages/HomePage.jsx
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Package, Shield, Zap } from 'lucide-react';
-import { categoryPath } from '../config/site';
+import { categoryPath, cleanDisplayLabel } from '../config/site';
 import Hero from '../components/Hero';
 import ProductShelf, { ProductCard } from '../components/ProductShelf';
 import CategoryBento from '../components/CategoryBento';
@@ -45,6 +45,11 @@ export default function HomePage({
     return [...featured, ...others].slice(0, 10);
   }, [products]);
 
+  const visibleCategories = useMemo(
+    () => categories.filter((cat) => products.some((p) => p.category_id === cat.id)),
+    [categories, products]
+  );
+
   const categoryShelves = useMemo(() => {
     return categories
       .map((cat) => ({
@@ -75,7 +80,7 @@ export default function HomePage({
         theme={theme}
         totalCount={products.length}
         freeCount={freeProducts.length}
-        categoryCount={categories.length}
+        categoryCount={visibleCategories.length}
         onExplore={() => document.getElementById('featured')?.scrollIntoView({ behavior: 'smooth' })}
         onOpenFree={() => document.getElementById('free-vault')?.scrollIntoView({ behavior: 'smooth' })}
       />
@@ -125,8 +130,8 @@ export default function HomePage({
       {categoryShelves.map(({ category, items }) => (
         <ProductShelf
           key={category.id}
-          title={category.name}
-          subtitle={`Curated ${category.name.toLowerCase()} ready to download.`}
+          title={cleanDisplayLabel(category.name)}
+          subtitle={`Curated ${cleanDisplayLabel(category.name).toLowerCase()} ready to download.`}
           items={items}
           wishlist={wishlist}
           onToggleWishlist={onToggleWishlist}
@@ -199,9 +204,9 @@ export default function HomePage({
                 }}
               >
                 <option value="all">All Categories</option>
-                {categories.map((c) => (
+                {visibleCategories.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.name}
+                    {cleanDisplayLabel(c.name)}
                   </option>
                 ))}
               </select>

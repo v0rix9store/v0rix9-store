@@ -2,6 +2,7 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowLeft, Search, Sparkles, X } from 'lucide-react';
 import { ProductCard } from '../components/ProductShelf';
+import { cleanDisplayLabel } from '../config/site';
 import { ShelfSkeleton } from '../components/StoreOverlays';
 
 export default function ExplorePage({
@@ -20,6 +21,14 @@ export default function ExplorePage({
   const [sortBy, setSortBy] = useState('newest');
   const [searchText, setSearchText] = useState('');
   const [visibleCount, setVisibleCount] = useState(12);
+
+  const visibleCategories = useMemo(
+    () =>
+      categories
+        .map((cat) => ({ ...cat, count: products.filter((p) => p.category_id === cat.id).length }))
+        .filter((cat) => cat.count > 0),
+    [categories, products]
+  );
 
   const freeCount = useMemo(
     () => products.filter((p) => Number(p.price || 0) <= 0).length,
@@ -169,7 +178,7 @@ export default function ExplorePage({
         </div>
 
         {/* Horizontal Category Filter Chips */}
-        {categories.length > 0 && (
+        {visibleCategories.length > 0 && (
           <div className="filter-chip-row" role="group" aria-label="Filter by category">
             <button
               type="button"
@@ -181,7 +190,7 @@ export default function ExplorePage({
             >
               All Categories
             </button>
-            {categories.map((cat) => (
+            {visibleCategories.map((cat) => (
               <button
                 key={cat.id}
                 type="button"
@@ -191,7 +200,7 @@ export default function ExplorePage({
                   setVisibleCount(12);
                 }}
               >
-                {cat.name}
+                {cleanDisplayLabel(cat.name)} ({cat.count})
               </button>
             ))}
           </div>

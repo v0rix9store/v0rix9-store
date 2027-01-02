@@ -7,7 +7,8 @@
     "dev": "vite --host 0.0.0.0",
     "prebuild": "node scripts/generate-sitemap.mjs",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "postbuild": "node scripts/prerender-product-meta.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.90.0",
