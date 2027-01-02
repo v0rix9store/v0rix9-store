@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { Download, Share, Smartphone, X } from 'lucide-react';
 import { SITE } from '../config/site';
 
-// Install App button (footer chip + floating corner button).
+// Install App button (permanent header button beside wishlist + footer chip).
 // Priority: 1) Android APK download link from SITE.apkDownloadUrl
 // (Google Drive), 2) native PWA install prompt, 3) manual instructions.
 // It never dead-links: while the Drive link is still a placeholder the
@@ -17,13 +17,6 @@ export default function InstallAppButton({
   const [deferredPrompt, setDeferredPrompt] = useState(null);
   const [showHelp, setShowHelp] = useState(false);
   const [installed, setInstalled] = useState(false);
-  const [dismissed, setDismissed] = useState(() => {
-    try {
-      return sessionStorage.getItem('v0rix9-install-dismissed') === '1';
-    } catch {
-      return false;
-    }
-  });
 
   const isIos =
     typeof navigator !== 'undefined' &&
@@ -63,7 +56,6 @@ export default function InstallAppButton({
 
   if (hidden || installed || isStandalone || isInAppWebView) return null;
   if (currentPath.startsWith('/control-panel')) return null;
-  if (variant === 'floating' && dismissed) return null;
   if (variant === 'chip' && !hasApkUrl && !deferredPrompt && !isIos) return null;
 
   async function handleInstall() {
@@ -85,16 +77,6 @@ export default function InstallAppButton({
     setShowHelp((v) => !v);
   }
 
-  function dismiss(e) {
-    e.stopPropagation();
-    setDismissed(true);
-    try {
-      sessionStorage.setItem('v0rix9-install-dismissed', '1');
-    } catch {
-      // ignore
-    }
-  }
-
   const help = showHelp && (
     <span className="v9-install-help" role="note">
       {isIos ? (
@@ -114,28 +96,20 @@ export default function InstallAppButton({
     </span>
   );
 
-  if (variant === 'floating') {
-    const isProduct = currentPath.startsWith('/product/');
+  if (variant === 'header') {
     return (
-      <span className={`v9-install-float-wrap ${isProduct ? 'is-product' : ''}`}>
-        {help}
+      <span className="v9-install-header-wrap">
         <button
           type="button"
-          className="v9-install-float"
+          className="v9-install-header"
           onClick={handleInstall}
           aria-label="Install V0RIX9 app"
+          title="Install V0RIX9 App"
         >
-          <Smartphone size={17} />
+          <Smartphone size={15} />
           <span>Install App</span>
         </button>
-        <button
-          type="button"
-          className="v9-install-float-close"
-          onClick={dismiss}
-          aria-label="Hide install button"
-        >
-          <X size={12} />
-        </button>
+        {help}
       </span>
     );
   }
